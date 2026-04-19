@@ -1,3 +1,7 @@
 assets/nus-logo.png
 index-template.html
 .DS_Store
+*.md
+*.py
+*.csv
+*.json
