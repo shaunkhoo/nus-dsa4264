@@ -7,7 +7,9 @@
     
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="assets/nus-favicon.ico">
-    <link rel="apple-touch-icon" href="assets/nus-favicon.ico">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+    <meta name="theme-color" content="#efdec9">
+    <meta name="color-scheme" content="only light">
     
     <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-6YP8LTK0QE"></script>
@@ -19,86 +21,132 @@
     gtag('config', 'G-6YP8LTK0QE');
     </script>
     
-    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&family=Zen+Kaku+Gothic+New:wght@500;700&family=Zen+Old+Mincho:wght@400;700;900&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="styles.css">
+    <script src="site.js" defer></script>
 </head>
-<body class="bg-gray-50">
-    <!-- Hero Section -->
-    <header class="animated-gradient text-white">
-        <div class="container mx-auto px-6 py-16">
-            <img src="assets/NUS_logo_full-horizontal.jpg" alt="NUS Logo" class="ml-0 mb-2" style="max-width: min(150px, 30vw); height: auto;">
-            <h1 class="text-4xl md:text-5xl leading-tight font-bold mb-0">DSA4264</h1>
-            <h2 class="text-2xl md:text-3xl mb-8">Sense-making Case Analysis: Public Policy and Society</h2>
-            <p class="text-2xl font-bold opacity-90">Shaun Khoo</p>
-            <p class="text-xl opacity-90">Adjunct Lecturer, National University of Singapore</p>
+<body>
+    <!-- Top bar -->
+    <div class="topbar">
+        <div class="container mx-auto px-6 topbar-inner">
+            <a href="index.html" class="brand" aria-label="DSA4264 course home">
+                <img src="assets/nus-logo-mono.svg" alt="National University of Singapore" class="brand-logo">
+                <span class="brand-divider" aria-hidden="true"></span>
+                <span class="brand-text"><span class="brand-code">DSA4264</span><span class="brand-sep"> &ndash; </span><span class="brand-name">Applied AI in Public Policy</span></span>
+            </a>
+            <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+            <nav id="site-nav" class="site-nav" aria-label="Site">
+                <a href="index.html#about">About</a>
+                <a href="index.html#syllabus">Syllabus</a>
+                <a href="index.html#lecturer">Lecturer</a>
+                <div class="nav-dropdown">
+                    <button type="button" class="nav-dropdown-toggle is-current" aria-expanded="false" aria-controls="past-projects-menu">
+                        Past projects
+                        <svg viewBox="0 0 10 10" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg>
+                    </button>
+                    <div id="past-projects-menu" class="nav-dropdown-menu">
+                        <a href="ay-2025.html">AY2025/26</a>
+                        <a href="ay-2024.html" aria-current="page">AY2024/25</a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container mx-auto px-6 pt-10 pb-14 md:pt-14 md:pb-16">
+            <div class="grid md:grid-cols-12 gap-10 items-end">
+                <div class="md:col-span-8">
+                    <h1 class="display display-sm mb-4">AY2024/25 Project Showcase</h1>
+                    <p class="byline mb-6">Taught by <strong>Shaun Khoo</strong> &middot; Adjunct Lecturer, NUS</p>
+                    <p class="lede">Group projects from the AY2024/25 run of the course, then titled &ldquo;Sense-making Case Analysis: Public Policy and Society&rdquo;.</p>
+                </div>
+                <div class="hidden md:block md:col-span-4">
+                    <svg class="archive-motif" viewBox="0 0 260 190" aria-hidden="true" fill="none" stroke="#1f1d22" stroke-width="1.5">
+                        <path d="M70 189V105a65 65 0 0 1 130 0v84z" fill="#446f74"/>
+                        <circle cx="222" cy="38" r="22" fill="#d56945"/>
+                        <rect x="1" y="138" width="150" height="51" fill="#d56945"/>
+                        <rect x="20" y="96" width="66" height="42" rx="5" fill="#f8eadb"/>
+                        <path d="M30 124l12-10 10 6 14-14 10 6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M1 189h258"/>
+                    </svg>
+                </div>
+            </div>
         </div>
     </header>
 
     <!-- Main Content -->
-    <main class="container mx-auto px-6 py-12">
-
-        <div class="mb-8">
-            <a href="index.html" class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition duration-300 transform hover:scale-105">
-                ← Back to Course Overview
-            </a>
-        </div>
+    <main class="container mx-auto px-6 py-14">
 
         <!-- AY2024/25 Project Showcase-->
-        <section class="mb-16">
-            <h3 class="text-2xl font-bold mb-6 text-gray-800">AY2024/25 Project Showcase</h3>
+        <section class="section">
+            <header class="section-head">
+                <span class="section-num">01</span>
+                <h2 class="section-title">Overview</h2>
+            </header>
 
-            <p>You can find the past projects from the AY2024/25 batch below. This will give you a sense of what the group project will be like for this course. Note that the problems will <strong>not</strong> be repeated in subsequent runs, but you should expect similar types of problems. In general, the problems will relate to a real public policy or operational problem and will require you to analyse granular datasets which you are unlikely to have used before this course.</p>
-            <br/>
-
-            <div style="max-width: min(700px, 80vw); margin: 0 auto;">
-                <img src="assets/dsa4264-2024-class.jpg" class="ay2024-class-pic">
-                <center><i>DSA4264 class in AY2024/25</i></center>
-            </div>
+            <p class="prose">You can find the past projects from the AY2024/25 batch below. This will give you a sense of what the group project will be like for this course. Note that the problems will <strong>not</strong> be repeated in subsequent runs, but you should expect similar types of problems. In general, the problems will relate to a real public policy or operational problem and will require you to analyse granular datasets which you are unlikely to have used before this course.</p>
         </section>
 
 
         <!-- Problem 1-->
-        <section class="mb-16">
-            <h3 class="text-2xl font-bold mb-6 text-gray-800">Problem 1: Shortlisting bus routes for rerouting</h3>
-            <img src="assets/ay2024-problem-1.png" class="problem-pic"><br/>
-            <p><strong>Problem statement</strong>: You are a team of data scientists in MOT, focusing specifically on public transportation policies and implementation. You have been tasked to do a comprehensive analysis of all bus routes that are parallel to MRT lines - specifically you need to assess which bus services are worth reviewing for potential service changes.</p>
-            <br/>
-            <div class="grid md:grid-cols-5 gap-6">
-                <div class="md:col-span-6 grid md:grid-cols-4 gap-6 grid-rows-none">
+        <section class="section">
+            <header class="section-head">
+                <span class="section-num">02</span>
+                <h2 class="section-title">Problem 1: Shortlisting bus routes for rerouting</h2>
+            </header>
+            <div class="problem-intro">
+                <p class="prose"><strong>Problem statement</strong>: You are a team of data scientists in MOT, focusing specifically on public transportation policies and implementation. You have been tasked to do a comprehensive analysis of all bus routes that are parallel to MRT lines - specifically you need to assess which bus services are worth reviewing for potential service changes.</p>
+                <figure class="problem-figure"><img src="assets/ay24-p1.webp" width="1200" height="900" class="problem-pic framed" loading="lazy" decoding="async" alt="Illustration of commuters at a bus stop beside an MRT viaduct, with buses on the road below and a route diagram comparing a train line with a bus service"></figure>
+            </div>
+            <div class="mt-8">
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
 
-                    <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-6 rounded-lg border hover-animate">
-                        <h4 class="text-lg font-semibold mb-3">Comprehensive Analysis of Parallel Bus Routes to MRT Lines for Service Optimisations <a href="https://github.com/Yutingggggggg/dsa4264_geospatial" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" style="display:inline-block;vertical-align:baseline" width="18" height="18" viewBox="0 0 24 24" fill="black"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/><path/></svg></a></h4>
-                        <p class="text-gray-600">Choo Jin Yi, Lian Ko-Shyan, Jiya Dutta, Kang Yuting, Toh Kai Lin</p>
+                    <div class="card card-hover p-6">
+                        <h3 class="card-title mb-3">Comprehensive Analysis of Parallel Bus Routes to MRT Lines for Service Optimisations</h3>
+                        <p class="text-muted text-[0.95rem] mb-3">Choo Jin Yi &middot; Lian Ko-Shyan &middot; Jiya Dutta &middot; Kang Yuting &middot; Toh Kai Lin</p>
+                        <p class="text-sm font-medium"><a href="https://github.com/Yutingggggggg/dsa4264_geospatial" target="_blank" class="card-link">GitHub repo</a></p>
                     </div>
     
-                    <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-6 rounded-lg border hover-animate">
-                        <h4 class="text-lg font-semibold mb-3">Geospatial Analysis of Bus Services against Train Lines <a href="https://github.com/Elizaongwz/DSA4264" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" style="display:inline-block;vertical-align:baseline" width="18" height="18" viewBox="0 0 24 24" fill="black"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/><path/></svg></a></h4>
-                        <p class="text-gray-600">Krystal Low, Lily Rozana Joehann Aung, Eliza Ong, Wong Fang Ting</p>
+                    <div class="card card-hover p-6">
+                        <h3 class="card-title mb-3">Geospatial Analysis of Bus Services against Train Lines</h3>
+                        <p class="text-muted text-[0.95rem] mb-3">Krystal Low &middot; Lily Rozana Joehann Aung &middot; Eliza Ong &middot; Wong Fang Ting</p>
+                        <p class="text-sm font-medium"><a href="https://github.com/Elizaongwz/DSA4264" target="_blank" class="card-link">GitHub repo</a></p>
                     </div>
                     
-                    <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-6 rounded-lg border hover-animate">
-                        <h4 class="text-lg font-semibold mb-3">Parallel Bus Routes to MRT Lines <a href="https://github.com/looyinggene/DSA4264" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" style="display:inline-block;vertical-align:baseline" width="18" height="18" viewBox="0 0 24 24" fill="black"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/><path/></svg></a></h4>
-                        <p class="text-gray-600">Loo Ying Gene, Aiko Liana Amran, Alicia Ong Ching Ern, Ramasamy Shreya</p>
+                    <div class="card card-hover p-6">
+                        <h3 class="card-title mb-3">Parallel Bus Routes to MRT Lines</h3>
+                        <p class="text-muted text-[0.95rem] mb-3">Loo Ying Gene &middot; Aiko Liana Amran &middot; Alicia Ong Ching Ern &middot; Ramasamy Shreya</p>
+                        <p class="text-sm font-medium"><a href="https://github.com/looyinggene/DSA4264" target="_blank" class="card-link">GitHub repo</a></p>
                     </div>
     
-                    <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-6 rounded-lg border hover-animate">
-                        <h4 class="text-lg font-semibold mb-3">Bus Route Analysis <a href="https://github.com/ajjajjajjajj/dsa4264-lta-geospatial.git" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" style="display:inline-block;vertical-align:baseline" width="18" height="18" viewBox="0 0 24 24" fill="black"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/><path/></svg></a></h4>
-                        <p class="text-gray-600">Anthea Ang Qiao En, Ng Yee Gee Kiley, A.Guhanavel s/o Ashok Kumar, Ang Jing Jie</p>
+                    <div class="card card-hover p-6">
+                        <h3 class="card-title mb-3">Bus Route Analysis</h3>
+                        <p class="text-muted text-[0.95rem] mb-3">Anthea Ang Qiao En &middot; Ng Yee Gee Kiley &middot; A.Guhanavel s/o Ashok Kumar &middot; Ang Jing Jie</p>
+                        <p class="text-sm font-medium"><a href="https://github.com/ajjajjajjajj/dsa4264-lta-geospatial.git" target="_blank" class="card-link">GitHub repo</a></p>
                     </div>
     
-                    <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-6 rounded-lg border hover-animate">
-                        <h4 class="text-lg font-semibold mb-3">Optimising Public Transport in Singapore <a href="https://github.com/tanxuanle/DSA4264_GEOSPATIAL" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" style="display:inline-block;vertical-align:baseline" width="18" height="18" viewBox="0 0 24 24" fill="black"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/><path/></svg></a></h4>
-                        <p class="text-gray-600">Tan Xuan Le, Kaitlyn Lai Lin Cheng, Liew Xin Yu, Gayathri d/o Ganesan</p>
+                    <div class="card card-hover p-6">
+                        <h3 class="card-title mb-3">Optimising Public Transport in Singapore</h3>
+                        <p class="text-muted text-[0.95rem] mb-3">Tan Xuan Le &middot; Kaitlyn Lai Lin Cheng &middot; Liew Xin Yu &middot; Gayathri d/o Ganesan</p>
+                        <p class="text-sm font-medium"><a href="https://github.com/tanxuanle/DSA4264_GEOSPATIAL" target="_blank" class="card-link">GitHub repo</a></p>
                     </div>
     
-                    <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-6 rounded-lg border hover-animate">
-                        <h4 class="text-lg font-semibold mb-3">Bus Routes and Connectivity <a href="https://github.com/DSA4264/project" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" style="display:inline-block;vertical-align:baseline" width="18" height="18" viewBox="0 0 24 24" fill="black"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/><path/></svg></a></h4>
-                        <p class="text-gray-600">Lim Choon Hao, Young Zhan Heng, Chow Xin Tian, Brandon Neo</p>
+                    <div class="card card-hover p-6">
+                        <h3 class="card-title mb-3">Bus Routes and Connectivity</h3>
+                        <p class="text-muted text-[0.95rem] mb-3">Lim Choon Hao &middot; Young Zhan Heng &middot; Chow Xin Tian &middot; Brandon Neo</p>
+                        <p class="text-sm font-medium"><a href="https://github.com/DSA4264/project" target="_blank" class="card-link">GitHub repo</a></p>
                     </div>
     
-                    <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-6 rounded-lg border hover-animate">
-                        <h4 class="text-lg font-semibold mb-3">Removing Redundant Bus Services <a href="https://github.com/brandono7/DSA4264_Geospatial" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" style="display:inline-block;vertical-align:baseline" width="18" height="18" viewBox="0 0 24 24" fill="black"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/><path/></svg></a></h4>
-                        <p class="text-gray-600">Brandon Ong Cae Jun, Wong Li Xuan, Kwek Wan Ting, Xue Beichen, Joshua Koh</p>
+                    <div class="card card-hover p-6">
+                        <h3 class="card-title mb-3">Removing Redundant Bus Services</h3>
+                        <p class="text-muted text-[0.95rem] mb-3">Brandon Ong Cae Jun &middot; Wong Li Xuan &middot; Kwek Wan Ting &middot; Xue Beichen &middot; Joshua Koh</p>
+                        <p class="text-sm font-medium"><a href="https://github.com/brandono7/DSA4264_Geospatial" target="_blank" class="card-link">GitHub repo</a></p>
                     </div>
 
                 </div>
@@ -108,47 +156,58 @@
 
 
         <!-- Problem 2-->
-        <section class="mb-16">
-            <h3 class="text-2xl font-bold mb-6 text-gray-800">Problem 2: Analysing toxicity in online discourse</h3>
-            <img src="assets/ay2024-problem-2.png" class="problem-pic"><br/>
-            <p><strong>Problem statement</strong>: You are a team of data scientists at MDDI, focusing specifically on online trust and safety. You have an internal dataset of Reddit comments on Singapore-related subreddits. You have been tasked to do a comprehensive analysis of Reddit data to assess whether and why the topics and comments have become more hateful and toxic over the past few years.</p>
-            <br/>
-            <div class="grid md:grid-cols-5 gap-6">
-                <div class="md:col-span-6 grid md:grid-cols-4 gap-6 grid-rows-none">
+        <section class="section">
+            <header class="section-head">
+                <span class="section-num">03</span>
+                <h2 class="section-title">Problem 2: Analysing toxicity in online discourse</h2>
+            </header>
+            <div class="problem-intro">
+                <p class="prose"><strong>Problem statement</strong>: You are a team of data scientists at MDDI, focusing specifically on online trust and safety. You have an internal dataset of Reddit comments on Singapore-related subreddits. You have been tasked to do a comprehensive analysis of Reddit data to assess whether and why the topics and comments have become more hateful and toxic over the past few years.</p>
+                <figure class="problem-figure"><img src="assets/ay24-p2.webp" width="1200" height="900" class="problem-pic framed" loading="lazy" decoding="async" alt="Illustration of a young woman reading her phone at an HDB void deck while a stream of speech bubbles is sorted through a magnifying glass and funnel into friendly and hostile piles"></figure>
+            </div>
+            <div class="mt-8">
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
 
-                    <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-6 rounded-lg border hover-animate">
-                        <h4 class="text-lg font-semibold mb-3">Reddit Hate/Toxicity Analysis <a href="https://github.com/CabooseExia/DSA4264-Problem-2" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" style="display:inline-block;vertical-align:baseline" width="18" height="18" viewBox="0 0 24 24" fill="black"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/><path/></svg></a></h4>
-                        <p class="text-gray-600">Wee Wei Kit Glenn, Bae Soo Youn, Muhammad Irfan B Salleh, Ethan Low Zhi Kai, Wong Si Yuan</p>
+                    <div class="card card-hover p-6">
+                        <h3 class="card-title mb-3">Reddit Hate/Toxicity Analysis</h3>
+                        <p class="text-muted text-[0.95rem] mb-3">Wee Wei Kit Glenn &middot; Bae Soo Youn &middot; Muhammad Irfan B Salleh &middot; Ethan Low Zhi Kai &middot; Wong Si Yuan</p>
+                        <p class="text-sm font-medium"><a href="https://github.com/CabooseExia/DSA4264-Problem-2" target="_blank" class="card-link">GitHub repo</a></p>
                     </div>
     
-                    <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-6 rounded-lg border hover-animate">
-                        <h4 class="text-lg font-semibold mb-3">Online Safety in Social Media <a href="https://github.com/shaeanneeu/toxic-comment-analysis" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" style="display:inline-block;vertical-align:baseline" width="18" height="18" viewBox="0 0 24 24" fill="black"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/><path/></svg></a></h4>
-                        <p class="text-gray-600">Wang Tingyu Kelly, Duangporn Sirikulwattananon, Jessica Widyawati, Eu Shae-Anne, Tiffany Irene Prasetio</p>
+                    <div class="card card-hover p-6">
+                        <h3 class="card-title mb-3">Online Safety in Social Media</h3>
+                        <p class="text-muted text-[0.95rem] mb-3">Wang Tingyu Kelly &middot; Duangporn Sirikulwattananon &middot; Jessica Widyawati &middot; Eu Shae-Anne &middot; Tiffany Irene Prasetio</p>
+                        <p class="text-sm font-medium"><a href="https://github.com/shaeanneeu/toxic-comment-analysis" target="_blank" class="card-link">GitHub repo</a></p>
                     </div>
                     
-                    <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-6 rounded-lg border hover-animate">
-                        <h4 class="text-lg font-semibold mb-3">LionGuard Pro Max <a href="https://github.com/joytsy/DSA4264-Detoxify" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" style="display:inline-block;vertical-align:baseline" width="18" height="18" viewBox="0 0 24 24" fill="black"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/><path/></svg></a></h4>
-                        <p class="text-gray-600">Joy Tan Syin Yee, Sarah Goh Sian Li, Koh Yi Jing, Richmond Sin, Kylie Tan</p>
+                    <div class="card card-hover p-6">
+                        <h3 class="card-title mb-3">LionGuard Pro Max</h3>
+                        <p class="text-muted text-[0.95rem] mb-3">Joy Tan Syin Yee &middot; Sarah Goh Sian Li &middot; Koh Yi Jing &middot; Richmond Sin &middot; Kylie Tan</p>
+                        <p class="text-sm font-medium"><a href="https://github.com/joytsy/DSA4264-Detoxify" target="_blank" class="card-link">GitHub repo</a></p>
                     </div>
     
-                    <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-6 rounded-lg border hover-animate">
-                        <h4 class="text-lg font-semibold mb-3">Analyzing Singapore Reddit Comments <a href="https://github.com/eileenlimjx/DSA4264-Project" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" style="display:inline-block;vertical-align:baseline" width="18" height="18" viewBox="0 0 24 24" fill="black"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/><path/></svg></a></h4>
-                        <p class="text-gray-600">Tan Sze Jing, Eileen Lim, Lynn Keok, Hiong Wu Yep</p>
+                    <div class="card card-hover p-6">
+                        <h3 class="card-title mb-3">Analyzing Singapore Reddit Comments</h3>
+                        <p class="text-muted text-[0.95rem] mb-3">Tan Sze Jing &middot; Eileen Lim &middot; Lynn Keok &middot; Hiong Wu Yep</p>
+                        <p class="text-sm font-medium"><a href="https://github.com/eileenlimjx/DSA4264-Project" target="_blank" class="card-link">GitHub repo</a></p>
                     </div>
     
-                    <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-6 rounded-lg border hover-animate">
-                        <h4 class="text-lg font-semibold mb-3">Singapore Subreddits Toxicity Analysis <a href="https://github.com/yangshutingg/dsa4264" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" style="display:inline-block;vertical-align:baseline" width="18" height="18" viewBox="0 0 24 24" fill="black"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/><path/></svg></a></h4>
-                        <p class="text-gray-600">Yang Shu Ting, Cao Han, Su Xuanxuan, Bernice Ong Hwee Wee, Luo Xinming</p>
+                    <div class="card card-hover p-6">
+                        <h3 class="card-title mb-3">Singapore Subreddits Toxicity Analysis</h3>
+                        <p class="text-muted text-[0.95rem] mb-3">Yang Shu Ting &middot; Cao Han &middot; Su Xuanxuan &middot; Bernice Ong Hwee Wee &middot; Luo Xinming</p>
+                        <p class="text-sm font-medium"><a href="https://github.com/yangshutingg/dsa4264" target="_blank" class="card-link">GitHub repo</a></p>
                     </div>
     
-                    <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-6 rounded-lg border hover-animate">
-                        <h4 class="text-lg font-semibold mb-3">Toxicity of Reddit Comments in Singapore <a href="https://github.com/stacychann/DSA4264-reddit-toxicity-project" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" style="display:inline-block;vertical-align:baseline" width="18" height="18" viewBox="0 0 24 24" fill="black"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/><path/></svg></a></h4>
-                        <p class="text-gray-600">Lim Shu Yau, Tan Xuan Huan, Tong Zhixian, Chan Rui Qi Stacy, Ang Lin Xuan</p>
+                    <div class="card card-hover p-6">
+                        <h3 class="card-title mb-3">Toxicity of Reddit Comments in Singapore</h3>
+                        <p class="text-muted text-[0.95rem] mb-3">Lim Shu Yau &middot; Tan Xuan Huan &middot; Tong Zhixian &middot; Chan Rui Qi Stacy &middot; Ang Lin Xuan</p>
+                        <p class="text-sm font-medium"><a href="https://github.com/stacychann/DSA4264-reddit-toxicity-project" target="_blank" class="card-link">GitHub repo</a></p>
                     </div>
     
-                    <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-6 rounded-lg border hover-animate">
-                        <h4 class="text-lg font-semibold mb-3">Toxicity and Hatefulness Trends in Singapore Social Media <a href="https://github.com/rhyden-kx/DSA4264" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" style="display:inline-block;vertical-align:baseline" width="18" height="18" viewBox="0 0 24 24" fill="black"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/><path/></svg></a></h4>
-                        <p class="text-gray-600">Caleb Lee Heng Yi, Lin Zhengjue Elisa, Denise Teh Kai Xin, Neleh Tok Ying Yun, Sarah Goh Yue En</p>
+                    <div class="card card-hover p-6">
+                        <h3 class="card-title mb-3">Toxicity and Hatefulness Trends in Singapore Social Media</h3>
+                        <p class="text-muted text-[0.95rem] mb-3">Caleb Lee Heng Yi &middot; Lin Zhengjue Elisa &middot; Denise Teh Kai Xin &middot; Neleh Tok Ying Yun &middot; Sarah Goh Yue En</p>
+                        <p class="text-sm font-medium"><a href="https://github.com/rhyden-kx/DSA4264" target="_blank" class="card-link">GitHub repo</a></p>
                     </div>
 
                 </div>
@@ -156,20 +215,33 @@
             </div>
         </section>
 
+        <!-- Class photo -->
+        <section class="section">
+            <figure class="photo-frame">
+                <img src="assets/dsa4264-2024-class.webp" width="1280" height="708" loading="lazy" decoding="async" alt="DSA4264 class in AY2024/25" class="framed">
+                <figcaption>DSA4264 class in AY2024/25</figcaption>
+            </figure>
+        </section>
+
         <div class="mb-8">
-            <a href="index.html" class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition duration-300 transform hover:scale-105">
-                ← Back to Course Overview
-            </a>
+            <a href="index.html" class="btn btn-secondary">&larr; Back to course overview</a>
         </div>
 
     </main>
 
+    <!-- Skyline sitting on the footer -->
+    <img src="assets/footer-skyline.webp" width="2172" height="518" class="footer-skyline" loading="lazy" decoding="async" alt="">
+
     <!-- Footer -->
-    <footer class="bg-gray-800 text-white mt-16" style="margin-top:0">
-        <div class="container mx-auto px-6 py-8">
-            <div class="text-center">
-                <p class="text-gray-400">Last updated on August 2025</p>
-                <p class="text-gray-400">© <a href="http://shaunkhoo.github.io" target="_blank"><u>Shaun Khoo</u></a></p>
+    <footer class="site-footer">
+        <div class="container mx-auto px-6 py-10 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+            <div>
+                <p class="footer-title">Applied AI in Public Policy</p>
+                <p class="footer-meta">DSA4264 &middot; National University of Singapore</p>
+            </div>
+            <div class="md:text-right">
+                <p class="footer-meta">Last updated December 2026</p>
+                <p class="footer-meta">&copy; <a href="https://shaunkhoo.github.io" target="_blank">Shaun Khoo</a></p>
             </div>
         </div>
     </footer>

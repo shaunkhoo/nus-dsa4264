@@ -1,7 +1,10 @@
-assets/nus-logo.png
+# Full-size source images, kept locally only. The site serves the
+# optimised copies in assets/.
+assets-src/
 index-template.html
 .DS_Store
 *.md
 *.py
 *.csv
 *.json
+scratch/

@@ -7,7 +7,9 @@
 
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="assets/nus-favicon.ico">
-    <link rel="apple-touch-icon" href="assets/nus-favicon.ico">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+    <meta name="theme-color" content="#efdec9">
+    <meta name="color-scheme" content="only light">
 
     <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-6YP8LTK0QE"></script>
@@ -19,120 +21,166 @@
     gtag('config', 'G-6YP8LTK0QE');
     </script>
 
-    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&family=Zen+Kaku+Gothic+New:wght@500;700&family=Zen+Old+Mincho:wght@400;700;900&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="styles.css">
+    <script src="site.js" defer></script>
 </head>
-<body class="bg-gray-50">
-    <!-- Hero Section -->
-    <header class="animated-gradient text-white">
-        <div class="container mx-auto px-6 py-16">
-            <img src="assets/NUS_logo_full-horizontal.jpg" alt="NUS Logo" class="ml-0 mb-2" style="max-width: min(150px, 30vw); height: auto;">
-            <h1 class="text-4xl md:text-5xl leading-tight font-bold mb-0">DSA4264</h1>
-            <h2 class="text-2xl md:text-3xl mb-8">Sense-making Case Analysis: Public Policy and Society</h2>
-            <p class="text-2xl font-bold opacity-90">Shaun Khoo</p>
-            <p class="text-xl opacity-90">Adjunct Lecturer, National University of Singapore</p>
+<body>
+    <!-- Top bar -->
+    <div class="topbar">
+        <div class="container mx-auto px-6 topbar-inner">
+            <a href="index.html" class="brand" aria-label="DSA4264 course home">
+                <img src="assets/nus-logo-mono.svg" alt="National University of Singapore" class="brand-logo">
+                <span class="brand-divider" aria-hidden="true"></span>
+                <span class="brand-text"><span class="brand-code">DSA4264</span><span class="brand-sep"> &ndash; </span><span class="brand-name">Applied AI in Public Policy</span></span>
+            </a>
+            <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+            <nav id="site-nav" class="site-nav" aria-label="Site">
+                <a href="index.html#about">About</a>
+                <a href="index.html#syllabus">Syllabus</a>
+                <a href="index.html#lecturer">Lecturer</a>
+                <div class="nav-dropdown">
+                    <button type="button" class="nav-dropdown-toggle is-current" aria-expanded="false" aria-controls="past-projects-menu">
+                        Past projects
+                        <svg viewBox="0 0 10 10" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg>
+                    </button>
+                    <div id="past-projects-menu" class="nav-dropdown-menu">
+                        <a href="ay-2025.html" aria-current="page">AY2025/26</a>
+                        <a href="ay-2024.html">AY2024/25</a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container mx-auto px-6 pt-10 pb-14 md:pt-14 md:pb-16">
+            <div class="grid md:grid-cols-12 gap-10 items-end">
+                <div class="md:col-span-8">
+                    <h1 class="display display-sm mb-4">AY2025/26 Project Showcase</h1>
+                    <p class="byline mb-6">Taught by <strong>Shaun Khoo</strong> &middot; Adjunct Lecturer, NUS</p>
+                    <p class="lede">Group projects from the AY2025/26 run of the course, then titled &ldquo;Sense-making Case Analysis: Public Policy and Society&rdquo;.</p>
+                </div>
+                <div class="hidden md:block md:col-span-4">
+                    <svg class="archive-motif" viewBox="0 0 260 190" aria-hidden="true" fill="none" stroke="#1f1d22" stroke-width="1.5">
+                        <path d="M70 189V105a65 65 0 0 1 130 0v84z" fill="#446f74"/>
+                        <circle cx="222" cy="38" r="22" fill="#d56945"/>
+                        <rect x="1" y="138" width="150" height="51" fill="#d56945"/>
+                        <rect x="20" y="96" width="66" height="42" rx="5" fill="#f8eadb"/>
+                        <path d="M30 124l12-10 10 6 14-14 10 6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M1 189h258"/>
+                    </svg>
+                </div>
+            </div>
         </div>
     </header>
 
     <!-- Main Content -->
-    <main class="container mx-auto px-6 py-12">
-
-        <div class="mb-8">
-            <a href="index.html" class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition duration-300 transform hover:scale-105">
-                ← Back to Course Overview
-            </a>
-        </div>
+    <main class="container mx-auto px-6 py-14">
 
         <!-- AY2025/26 Project Showcase -->
-        <section class="mb-16">
-            <h3 class="text-2xl font-bold mb-6 text-gray-800">AY2025/26 Project Showcase</h3>
+        <section class="section">
+            <header class="section-head">
+                <span class="section-num">01</span>
+                <h2 class="section-title">Overview</h2>
+            </header>
 
-            <p>You can find the past projects from the AY2025/26 batch below. In this run, students were asked to focus on developing a robust methodology to tackle their respective problems, with a focus on identifying and validating assumptions as well as conducting independent evaluations of their methodology. As an optional extra, some teams also developed a LLM application to help business users to interact with their findings in a more approachable manner.</p>
-            <br/>
-
-            <div style="max-width: min(560px, 72vw); margin: 0 auto;">
-                <img src="assets/dsa4264-2025-class.JPG" alt="DSA4264 class in AY2025/26" style="display: block; width: 100%; height: auto; border-radius: 0.5rem;">
-                <center><i>DSA4264 class in AY2025/26</i></center>
-            </div>
+            <p class="prose">You can find the past projects from the AY2025/26 batch below. In this run, students were asked to focus on developing a robust methodology to tackle their respective problems, with a focus on identifying and validating assumptions as well as conducting independent evaluations of their methodology. As an optional extra, some teams also developed a LLM application to help business users to interact with their findings in a more approachable manner.</p>
         </section>
 
 
         <!-- Problem 1 -->
-        <section class="mb-16">
-            <h3 class="text-2xl font-bold mb-6 text-gray-800">Problem 1: HDB resale prices near "good" primary schools</h3>
-            <img src="assets/ay2025-problem-1.png" class="problem-pic"><br/>
-            <p><strong>Problem statement</strong>: You are a team of data scientists in the Ministry of National Development, focusing on monitoring and forecasting housing prices, specifically for HDB resale flats. Due to the focus on purchasing houses in proximity to "good" primary schools, you have been tasked to estimate the effect of being located near a "good" primary school on HDB resale prices.</p>
-            <br/>
-            <div class="grid md:grid-cols-5 gap-6">
-                <div class="md:col-span-6 grid md:grid-cols-4 gap-6 grid-rows-none">
+        <section class="section">
+            <header class="section-head">
+                <span class="section-num">02</span>
+                <h2 class="section-title">Problem 1: HDB resale prices near &ldquo;good&rdquo; primary schools</h2>
+            </header>
+            <div class="problem-intro">
+                <p class="prose"><strong>Problem statement</strong>: You are a team of data scientists in the Ministry of National Development, focusing on monitoring and forecasting housing prices, specifically for HDB resale flats. Due to the focus on purchasing houses in proximity to &ldquo;good&rdquo; primary schools, you have been tasked to estimate the effect of being located near a &ldquo;good&rdquo; primary school on HDB resale prices.</p>
+                <figure class="problem-figure"><img src="assets/ay25-p1.webp" width="1200" height="900" class="problem-pic framed" loading="lazy" decoding="async" alt="Illustration of a couple browsing an HDB flat listing, with price tags rising on the blocks closest to a primary school circled in the distance"></figure>
+            </div>
+            <div class="mt-8">
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
 
-                    <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-6 rounded-lg border hover-animate">
-                        <h4 class="text-lg font-semibold mb-3">Group 1</h4>
-                        <p class="text-gray-600 mb-3">Liu Rong &middot; Mehra Aditi &middot; Tay Jie Ling Jaclyn &middot; Tio Hazel</p>
+                    <div class="card card-hover p-6">
+                        <span class="project-group">Group 1</span>
+                        <h3 class="card-title mb-3">Geospatial Analysis of &ldquo;Good&rdquo; School Proximity and HDB Resale Prices</h3>
+                        <p class="text-muted text-[0.95rem] mb-3">Liu Rong &middot; Mehra Aditi &middot; Tay Jie Ling Jaclyn &middot; Tio Hazel</p>
                         <p class="text-sm font-medium">
-                            <a href="https://github.com/JaclynTay/DSA4264-Geo1" target="_blank" class="text-blue-700 hover:underline">GitHub repo</a>
-                            <span class="text-gray-400"> | </span>
-                            <a href="https://github.com/JaclynTay/DSA4264-Geo1/blob/main/Technical_Report.md" target="_blank" class="text-blue-700 hover:underline">View report</a>
+                            <a href="https://github.com/JaclynTay/DSA4264-Geo1" target="_blank">GitHub repo</a>
+                            <span class="text-faint"> | </span>
+                            <a href="https://github.com/JaclynTay/DSA4264-Geo1/blob/main/Technical_Report.md" target="_blank" class="card-link">View report</a>
                         </p>
                     </div>
 
-                    <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-6 rounded-lg border hover-animate">
-                        <h4 class="text-lg font-semibold mb-3">Group 2</h4>
-                        <p class="text-gray-600 mb-3">Celine Tan Yen Xiu &middot; Keagan Lai Yong An &middot; Tay Le Rui &middot; Yong Chang Jun Marcus</p>
+                    <div class="card card-hover p-6">
+                        <span class="project-group">Group 2</span>
+                        <h3 class="card-title mb-3">Effect of Proximity to &ldquo;Good&rdquo; Schools on HDB Resale Prices</h3>
+                        <p class="text-muted text-[0.95rem] mb-3">Celine Tan Yen Xiu &middot; Keagan Lai Yong An &middot; Tay Le Rui &middot; Yong Chang Jun Marcus</p>
                         <p class="text-sm font-medium">
-                            <a href="https://github.com/KeaganLai/DSA4264-Public-Policy-and-Society" target="_blank" class="text-blue-700 hover:underline">GitHub repo</a>
-                            <span class="text-gray-400"> | </span>
-                            <a href="https://github.com/KeaganLai/DSA4264-Public-Policy-and-Society/blob/main/technical_report.md" target="_blank" class="text-blue-700 hover:underline">View report</a>
+                            <a href="https://github.com/KeaganLai/DSA4264-Public-Policy-and-Society" target="_blank">GitHub repo</a>
+                            <span class="text-faint"> | </span>
+                            <a href="https://github.com/KeaganLai/DSA4264-Public-Policy-and-Society/blob/main/technical_report.md" target="_blank" class="card-link">View report</a>
                         </p>
                     </div>
 
-                    <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-6 rounded-lg border hover-animate">
-                        <h4 class="text-lg font-semibold mb-3">Group 3</h4>
-                        <p class="text-gray-600 mb-3">Bai Yongrui &middot; Wang Shijia &middot; Wu Haoran &middot; Yang Jingru</p>
+                    <div class="card card-hover p-6">
+                        <span class="project-group">Group 3</span>
+                        <h3 class="card-title mb-3">School Proximity Effects on HDB Resale Prices</h3>
+                        <p class="text-muted text-[0.95rem] mb-3">Bai Yongrui &middot; Wang Shijia &middot; Wu Haoran &middot; Yang Jingru</p>
                         <p class="text-sm font-medium">
-                            <a href="https://github.com/H6WU6R/DSA4264" target="_blank" class="text-blue-700 hover:underline">GitHub repo</a>
-                            <span class="text-gray-400"> | </span>
-                            <a href="https://h6wu6r.github.io/DSA4264/" target="_blank" class="text-blue-700 hover:underline">View report</a>
+                            <a href="https://github.com/H6WU6R/DSA4264" target="_blank">GitHub repo</a>
+                            <span class="text-faint"> | </span>
+                            <a href="https://h6wu6r.github.io/DSA4264/" target="_blank" class="card-link">View report</a>
                         </p>
                     </div>
 
-                    <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-6 rounded-lg border hover-animate">
-                        <h4 class="text-lg font-semibold mb-3">Group 4</h4>
-                        <p class="text-gray-600 mb-3">Liew Ting Yu &middot; Su Xiangling, Brenda &middot; Woo Ern Xi, Elsie &middot; Yeo Jing En Kelly &middot; Yeo Jing Wen, Cheryl</p>
+                    <div class="card card-hover p-6">
+                        <span class="project-group">Group 4</span>
+                        <h3 class="card-title mb-3">HDB Resale Price Analysis: Impact of &ldquo;Good&rdquo; Schools</h3>
+                        <p class="text-muted text-[0.95rem] mb-3">Liew Ting Yu &middot; Su Xiangling, Brenda &middot; Woo Ern Xi, Elsie &middot; Yeo Jing En Kelly &middot; Yeo Jing Wen, Cheryl</p>
                         <p class="text-sm font-medium">
-                            <a href="https://github.com/tingyuliew/DSA4264-Geospatial-Grp4" target="_blank" class="text-blue-700 hover:underline">GitHub repo</a>
-                            <span class="text-gray-400"> | </span>
-                            <a href="https://github.com/tingyuliew/DSA4264-Geospatial-Grp4/blob/main/markdown/dsa4264.md" target="_blank" class="text-blue-700 hover:underline">View report</a>
+                            <a href="https://github.com/tingyuliew/DSA4264-Geospatial-Grp4" target="_blank">GitHub repo</a>
+                            <span class="text-faint"> | </span>
+                            <a href="https://github.com/tingyuliew/DSA4264-Geospatial-Grp4/blob/main/markdown/dsa4264.md" target="_blank" class="card-link">View report</a>
                         </p>
                     </div>
 
-                    <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-6 rounded-lg border hover-animate">
-                        <h4 class="text-lg font-semibold mb-3">Group 5</h4>
-                        <p class="text-gray-600 mb-3">Ashley Wong Ping Rui &middot; Chak Zijing &middot; Jeremy Toh En Jie &middot; Koh Yang Yi &middot; Royston How Le Xiang</p>
+                    <div class="card card-hover p-6">
+                        <span class="project-group">Group 5</span>
+                        <h3 class="card-title mb-3">RDD and Difference-in-Differences Estimates of the &ldquo;Good&rdquo; School Effect</h3>
+                        <p class="text-muted text-[0.95rem] mb-3">Ashley Wong Ping Rui &middot; Chak Zijing &middot; Jeremy Toh En Jie &middot; Koh Yang Yi &middot; Royston How Le Xiang</p>
                         <p class="text-sm font-medium">
-                            <a href="https://github.com/Saptow/dsa4264-project-grp-5" target="_blank" class="text-blue-700 hover:underline">GitHub repo</a>
-                            <span class="text-gray-400"> | </span>
-                            <a href="https://github.com/Saptow/dsa4264-project-grp-5/blob/main/docs/report.md" target="_blank" class="text-blue-700 hover:underline">View report</a>
+                            <a href="https://github.com/Saptow/dsa4264-project-grp-5" target="_blank">GitHub repo</a>
+                            <span class="text-faint"> | </span>
+                            <a href="https://github.com/Saptow/dsa4264-project-grp-5/blob/main/docs/report.md" target="_blank" class="card-link">View report</a>
                         </p>
                     </div>
 
-                    <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-6 rounded-lg border hover-animate">
-                        <h4 class="text-lg font-semibold mb-3">Group 6</h4>
-                        <p class="text-gray-600 mb-3">Alan James Bean &middot; Isaac Wong Yu Han &middot; Ng Raisie &middot; Phua Yong Jun &middot; Tan Jia Yi</p>
+                    <div class="card card-hover p-6">
+                        <span class="project-group">Group 6</span>
+                        <h3 class="card-title mb-3">Hedonic and RDD Models of the &ldquo;Good&rdquo; School Effect</h3>
+                        <p class="text-muted text-[0.95rem] mb-3">Alan James Bean &middot; Isaac Wong Yu Han &middot; Ng Raisie &middot; Phua Yong Jun &middot; Tan Jia Yi</p>
                         <p class="text-sm font-medium">
-                            <a href="https://github.com/heehawww/DSA4264_Geospatial_Group6/" target="_blank" class="text-blue-700 hover:underline">GitHub repo</a>
-                            <span class="text-gray-400"> | </span>
-                            <a href="https://heehawww.github.io/DSA4264_Geospatial_Group6/technical_report/" target="_blank" class="text-blue-700 hover:underline">View report</a>
+                            <a href="https://github.com/heehawww/DSA4264_Geospatial_Group6/" target="_blank">GitHub repo</a>
+                            <span class="text-faint"> | </span>
+                            <a href="https://heehawww.github.io/DSA4264_Geospatial_Group6/technical_report/" target="_blank" class="card-link">View report</a>
                         </p>
                     </div>
 
-                    <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-6 rounded-lg border hover-animate">
-                        <h4 class="text-lg font-semibold mb-3">Group 7</h4>
-                        <p class="text-gray-600 mb-3">Chan Mu Jie &middot; Chelsea Gan &middot; Gan Xin Yee &middot; Zahra Prilia Kinanti</p>
+                    <div class="card card-hover p-6">
+                        <span class="project-group">Group 7</span>
+                        <h3 class="card-title mb-3">Estimating the Effect of &ldquo;Good&rdquo; School Proximity on HDB Resale Prices</h3>
+                        <p class="text-muted text-[0.95rem] mb-3">Chan Mu Jie &middot; Chelsea Gan &middot; Gan Xin Yee &middot; Zahra Prilia Kinanti</p>
                         <p class="text-sm font-medium">
-                            <a href="https://github.com/chelseag03/DSA4264_Grp7_Geospatial" target="_blank" class="text-blue-700 hover:underline">GitHub repo</a>
-                            <span class="text-gray-400"> | </span>
-                            <a href="https://chelseag03.github.io/DSA4264_Grp7_Geospatial/" target="_blank" class="text-blue-700 hover:underline">View report</a>
+                            <a href="https://github.com/chelseag03/DSA4264_Grp7_Geospatial" target="_blank">GitHub repo</a>
+                            <span class="text-faint"> | </span>
+                            <a href="https://chelseag03.github.io/DSA4264_Grp7_Geospatial/" target="_blank" class="card-link">View report</a>
                         </p>
                     </div>
 
@@ -142,71 +190,81 @@
 
 
         <!-- Problem 2 -->
-        <section class="mb-16">
-            <h3 class="text-2xl font-bold mb-6 text-gray-800">Problem 2: University courses and job readiness</h3>
-            <img src="assets/ay2025-problem-2.png" class="problem-pic"><br/>
-            <p><strong>Problem statement</strong>: You are a team of data scientists in the Ministry of Education, focusing on higher education (universities). Given the recent shifts in the global economy and technological developments, you have been tasked to use a data-driven approach to assess how well university courses are preparing students today for real-world jobs.</p>
-            <br/>
-            <div class="grid md:grid-cols-5 gap-6">
-                <div class="md:col-span-6 grid md:grid-cols-4 gap-6 grid-rows-none">
+        <section class="section">
+            <header class="section-head">
+                <span class="section-num">03</span>
+                <h2 class="section-title">Problem 2: University courses and job readiness</h2>
+            </header>
+            <div class="problem-intro">
+                <p class="prose"><strong>Problem statement</strong>: You are a team of data scientists in the Ministry of Education, focusing on higher education (universities). Given the recent shifts in the global economy and technological developments, you have been tasked to use a data-driven approach to assess how well university courses are preparing students today for real-world jobs.</p>
+                <figure class="problem-figure"><img src="assets/ay25-p2.webp" width="1200" height="900" class="problem-pic framed" loading="lazy" decoding="async" alt="Illustration of graduates carrying puzzle pieces across a bridge from a university towards a wall of workplaces with matching gaps"></figure>
+            </div>
+            <div class="mt-8">
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
 
-                    <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-6 rounded-lg border hover-animate">
-                        <h4 class="text-lg font-semibold mb-3">Group 1</h4>
-                        <p class="text-gray-600 mb-3">Alvis Low Yue Han &middot; Lam Jian Yi, Eugene &middot; Lee Tze Ning &middot; Ryan Toh Jun Hui &middot; Yap Yi Pin</p>
+                    <div class="card card-hover p-6">
+                        <span class="project-group">Group 1</span>
+                        <h3 class="card-title mb-3">A Data-Driven Framework for Identifying Curriculum&ndash;Industry Skill Gaps</h3>
+                        <p class="text-muted text-[0.95rem] mb-3">Alvis Low Yue Han &middot; Lam Jian Yi, Eugene &middot; Lee Tze Ning &middot; Ryan Toh Jun Hui &middot; Yap Yi Pin</p>
                         <p class="text-sm font-medium">
-                            <a href="https://github.com/Bomb-omb/dsa4264-JobReady" target="_blank" class="text-blue-700 hover:underline">GitHub repo</a>
-                            <span class="text-gray-400"> | </span>
-                            <a href="https://bomb-omb.github.io/dsa4264-JobReady/" target="_blank" class="text-blue-700 hover:underline">View report</a>
+                            <a href="https://github.com/Bomb-omb/dsa4264-JobReady" target="_blank">GitHub repo</a>
+                            <span class="text-faint"> | </span>
+                            <a href="https://bomb-omb.github.io/dsa4264-JobReady/" target="_blank" class="card-link">View report</a>
                         </p>
                     </div>
 
-                    <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-6 rounded-lg border hover-animate">
-                        <h4 class="text-lg font-semibold mb-3">Group 2</h4>
-                        <p class="text-gray-600 mb-3">Annika Law Jie Yu &middot; Chong Wai Shan &middot; Heather Lee Yingxuan &middot; Khalisah Binte Shari &middot; Teresa Liau Si Wen</p>
+                    <div class="card card-hover p-6">
+                        <span class="project-group">Group 2</span>
+                        <h3 class="card-title mb-3">University&ndash;Market Alignment Analysis</h3>
+                        <p class="text-muted text-[0.95rem] mb-3">Annika Law Jie Yu &middot; Chong Wai Shan &middot; Heather Lee Yingxuan &middot; Khalisah Binte Shari &middot; Teresa Liau Si Wen</p>
                         <p class="text-sm font-medium">
-                            <a href="https://github.com/annikaljy/dsa4264" target="_blank" class="text-blue-700 hover:underline">GitHub repo</a>
-                            <span class="text-gray-400"> | </span>
-                            <a href="https://annikaljy.github.io/dsa4264" target="_blank" class="text-blue-700 hover:underline">View report</a>
+                            <a href="https://github.com/annikaljy/dsa4264" target="_blank">GitHub repo</a>
+                            <span class="text-faint"> | </span>
+                            <a href="https://annikaljy.github.io/dsa4264" target="_blank" class="card-link">View report</a>
                         </p>
                     </div>
 
-                    <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-6 rounded-lg border hover-animate">
-                        <h4 class="text-lg font-semibold mb-3">Group 3</h4>
-                        <p class="text-gray-600 mb-3">Lum Jie Qi, Steffi &middot; Palanivelu Jayasuriya &middot; Tan Kai Hong Matthias &middot; Yeo Fu Kai Marcus</p>
+                    <div class="card card-hover p-6">
+                        <span class="project-group">Group 3</span>
+                        <h3 class="card-title mb-3">Auditable Curriculum&ndash;Job Alignment for Public Decision-Making</h3>
+                        <p class="text-muted text-[0.95rem] mb-3">Lum Jie Qi, Steffi &middot; Palanivelu Jayasuriya &middot; Tan Kai Hong Matthias &middot; Yeo Fu Kai Marcus</p>
                         <p class="text-sm font-medium">
-                            <a href="https://github.com/marcussyeo/DSA4264-Text-Group-3" target="_blank" class="text-blue-700 hover:underline">GitHub repo</a>
-                            <span class="text-gray-400"> | </span>
-                            <a href="https://marcussyeo.github.io/DSA4264-Text-Group-3/" target="_blank" class="text-blue-700 hover:underline">View report</a>
+                            <a href="https://github.com/marcussyeo/DSA4264-Text-Group-3" target="_blank">GitHub repo</a>
+                            <span class="text-faint"> | </span>
+                            <a href="https://marcussyeo.github.io/DSA4264-Text-Group-3/" target="_blank" class="card-link">View report</a>
                         </p>
                     </div>
 
-                    <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-6 rounded-lg border hover-animate">
-                        <h4 class="text-lg font-semibold mb-3">Group 4</h4>
-                        <p class="text-gray-600 mb-3">Arthur Chong Sze Jie &middot; Hiew Shani &middot; Robbie Chia Yuan Ee &middot; Teo Cavan</p>
+                    <div class="card card-hover p-6">
+                        <span class="project-group">Group 4</span>
+                        <h3 class="card-title mb-3">NUS Curriculum&ndash;Workforce Readiness Alignment</h3>
+                        <p class="text-muted text-[0.95rem] mb-3">Arthur Chong Sze Jie &middot; Hiew Shani &middot; Robbie Chia Yuan Ee &middot; Teo Cavan</p>
                         <p class="text-sm font-medium">
-                            <a href="https://github.com/arthurchongg/DSA4264-text-group-4" target="_blank" class="text-blue-700 hover:underline">GitHub repo</a>
-                            <span class="text-gray-400"> | </span>
-                            <a href="https://arthurchongg.github.io/DSA4264-text-group-4/" target="_blank" class="text-blue-700 hover:underline">View report</a>
+                            <a href="https://github.com/arthurchongg/DSA4264-text-group-4" target="_blank">GitHub repo</a>
+                            <span class="text-faint"> | </span>
+                            <a href="https://arthurchongg.github.io/DSA4264-text-group-4/" target="_blank" class="card-link">View report</a>
                         </p>
                     </div>
 
-                    <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-6 rounded-lg border hover-animate">
-                        <h4 class="text-lg font-semibold mb-3">Group 5</h4>
-                        <p class="text-gray-600 mb-3">Chen Tz Ying &middot; Daniel Christopher Chan &middot; Mili Vinod &middot; Mohamed Amali Bin M Akbar</p>
+                    <div class="card card-hover p-6">
+                        <span class="project-group">Group 5</span>
+                        <h3 class="card-title mb-3">Are NUS Courses Preparing Graduates for &ldquo;Good&rdquo; Jobs?</h3>
+                        <p class="text-muted text-[0.95rem] mb-3">Chen Tz Ying &middot; Daniel Christopher Chan &middot; Mili Vinod &middot; Mohamed Amali Bin M Akbar</p>
                         <p class="text-sm font-medium">
-                            <a href="https://github.com/DanDmc/DSA4264_Project" target="_blank" class="text-blue-700 hover:underline">GitHub repo</a>
-                            <span class="text-gray-400"> | </span>
-                            <a href="https://github.com/DanDmc/DSA4264_Project/blob/main/docs/index.md" target="_blank" class="text-blue-700 hover:underline">View report</a>
+                            <a href="https://github.com/DanDmc/DSA4264_Project" target="_blank">GitHub repo</a>
+                            <span class="text-faint"> | </span>
+                            <a href="https://github.com/DanDmc/DSA4264_Project/blob/main/docs/index.md" target="_blank" class="card-link">View report</a>
                         </p>
                     </div>
 
-                    <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-6 rounded-lg border hover-animate">
-                        <h4 class="text-lg font-semibold mb-3">Group 6</h4>
-                        <p class="text-gray-600 mb-3">Ain Nabihah Bte Mohamad Nizamulmuluk &middot; Lean Ze She Andre &middot; Lee Weng Heng, Jon &middot; Tang Jiaxin &middot; Yu Zifan</p>
+                    <div class="card card-hover p-6">
+                        <span class="project-group">Group 6</span>
+                        <h3 class="card-title mb-3">How Well University Courses Prepare Students for Real-World Jobs</h3>
+                        <p class="text-muted text-[0.95rem] mb-3">Ain Nabihah Bte Mohamad Nizamulmuluk &middot; Lean Ze She Andre &middot; Lee Weng Heng, Jon &middot; Tang Jiaxin &middot; Yu Zifan</p>
                         <p class="text-sm font-medium">
-                            <a href="https://github.com/jonleewh/DSA4264-Project" target="_blank" class="text-blue-700 hover:underline">GitHub repo</a>
-                            <span class="text-gray-400"> | </span>
-                            <a href="https://jonleewh.github.io/DSA4264-Project/" target="_blank" class="text-blue-700 hover:underline">View report</a>
+                            <a href="https://github.com/jonleewh/DSA4264-Project" target="_blank">GitHub repo</a>
+                            <span class="text-faint"> | </span>
+                            <a href="https://jonleewh.github.io/DSA4264-Project/" target="_blank" class="card-link">View report</a>
                         </p>
                     </div>
 
@@ -214,20 +272,33 @@
             </div>
         </section>
 
+        <!-- Class photo -->
+        <section class="section">
+            <figure class="photo-frame">
+                <img src="assets/dsa4264-2025-class.webp" width="1280" height="1280" loading="lazy" decoding="async" alt="DSA4264 class in AY2025/26" class="framed">
+                <figcaption>DSA4264 class in AY2025/26</figcaption>
+            </figure>
+        </section>
+
         <div class="mb-8">
-            <a href="index.html" class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition duration-300 transform hover:scale-105">
-                ← Back to Course Overview
-            </a>
+            <a href="index.html" class="btn btn-secondary">&larr; Back to course overview</a>
         </div>
 
     </main>
 
+    <!-- Skyline sitting on the footer -->
+    <img src="assets/footer-skyline.webp" width="2172" height="518" class="footer-skyline" loading="lazy" decoding="async" alt="">
+
     <!-- Footer -->
-    <footer class="bg-gray-800 text-white mt-16" style="margin-top:0">
-        <div class="container mx-auto px-6 py-8">
-            <div class="text-center">
-                <p class="text-gray-400">Last updated on April 2026</p>
-                <p class="text-gray-400">© <a href="http://shaunkhoo.github.io" target="_blank"><u>Shaun Khoo</u></a></p>
+    <footer class="site-footer">
+        <div class="container mx-auto px-6 py-10 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+            <div>
+                <p class="footer-title">Applied AI in Public Policy</p>
+                <p class="footer-meta">DSA4264 &middot; National University of Singapore</p>
+            </div>
+            <div class="md:text-right">
+                <p class="footer-meta">Last updated December 2026</p>
+                <p class="footer-meta">&copy; <a href="https://shaunkhoo.github.io" target="_blank">Shaun Khoo</a></p>
             </div>
         </div>
     </footer>
