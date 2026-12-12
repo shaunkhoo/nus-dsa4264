@@ -786,9 +786,11 @@ strong {
     margin-top: 0.75rem;
 }
 
-/* Syllabus: one full-width card per topic, stacked.
-   Wide screens: description | readings.
-   Tablets: description, readings below in two columns.
+/* Syllabus: one full-width card per topic, stacked. Each card is a
+   <details> element: the summary shows the topic, its weeks, and its
+   learning outcome; opening it reveals three blocks.
+   Wide screens: what we cover | where you use it | readings.
+   Tablets: the first two side by side, readings below.
    Phones: everything stacked. */
 .topic-stack {
     display: grid;
@@ -796,19 +798,27 @@ strong {
 }
 
 .topic-card {
+    display: block;
+}
+
+.topic-summary {
     display: grid;
-    gap: 1.25rem 2rem;
-    padding: 1.5rem;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    border-radius: calc(var(--radius) - 2px);
+    cursor: pointer;
+    list-style: none;
 }
 
-/* Keeps lines a comfortable length on very wide screens */
-.topic-body {
-    max-width: 46rem;
+.topic-summary::-webkit-details-marker {
+    display: none;
 }
 
-.topic-body p {
-    font-size: 0.95rem;
-    line-height: 1.7;
+.topic-summary-text {
+    display: block;
+    max-width: 52rem;
 }
 
 /* Topic number above each syllabus card title, and group label above each
@@ -824,6 +834,11 @@ strong {
     color: var(--terracotta-ink);
 }
 
+/* The weeks a topic is taught, beside its number */
+.topic-weeks {
+    color: var(--ink-muted);
+}
+
 /* Syllabus card titles: larger and heavier so they stand out from the text */
 .topic-card .card-title,
 .card-project .card-title {
@@ -832,65 +847,50 @@ strong {
     line-height: 1.3;
 }
 
-/* Learning outcome callout under each syllabus topic title */
-.topic-outcome {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: start;
-    gap: 0.85rem;
-    margin-bottom: 1.1rem;
-    padding: 0.9rem 1rem;
-    background: var(--cream);
-    border: 1px solid var(--ink);
-    border-radius: 8px;
-}
-
-.topic-outcome-label {
+/* The learning outcome, under the title */
+.topic-teaser {
     display: block;
-    margin-bottom: 0.15rem;
-    font-family: var(--mono);
-    font-size: 0.72rem;
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--terracotta-ink);
-}
-
-.topic-body .topic-outcome p {
-    font-size: 0.9rem;
+    margin-top: 0.35rem;
+    font-size: 0.95rem;
     line-height: 1.6;
     color: var(--ink-muted);
 }
 
-.topic-body .topic-outcome .topic-outcome-title {
-    font-family: var(--serif);
-    font-weight: 700;
-    font-size: 1.05rem;
-    line-height: 1.35;
-    color: var(--ink);
+.topic-toggle {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--cream);
+    border: var(--line) solid var(--ink);
+    transition: transform 200ms var(--ease-out), background-color 200ms var(--ease-out);
 }
 
-.topic-body .topic-outcome p + p {
-    margin-top: 0.25rem;
+.topic-toggle svg {
+    width: 12px;
+    height: 12px;
 }
 
-.chip.chip-sm {
-    width: 36px;
-    height: 36px;
-    border-radius: 10px;
+.topic-card[open] .topic-toggle {
+    transform: rotate(180deg);
 }
 
-.chip.chip-sm svg {
-    width: 22px;
-    height: 22px;
+@media (hover: hover) and (pointer: fine) {
+    .topic-summary:hover .topic-toggle {
+        background: var(--terracotta);
+    }
 }
 
-.topic-readings {
-    padding-top: 1.1rem;
+.topic-detail {
+    display: grid;
+    gap: 1.5rem 2rem;
+    margin-inline: 1.5rem;
+    padding-block: 1.25rem 1.5rem;
     border-top: 1px dashed var(--ink-muted);
 }
 
-.topic-readings-label {
+.topic-block-label {
     margin-bottom: 0.4rem;
     font-family: var(--mono);
     font-size: 0.75rem;
@@ -900,15 +900,38 @@ strong {
     color: var(--terracotta-ink);
 }
 
-.topic-readings li {
-    font-size: 0.9rem;
+.topic-block li,
+.topic-where dd {
+    font-size: 0.92rem;
     line-height: 1.55;
+}
+
+.topic-block li {
     break-inside: avoid;
 }
 
+.topic-where dt {
+    font-size: 0.92rem;
+    font-weight: 700;
+}
+
+.topic-where dd + dt {
+    margin-top: 0.6rem;
+}
+
 @media (min-width: 768px) {
-    .topic-card {
-        padding: 1.75rem;
+    .topic-summary {
+        padding: 1.4rem 1.75rem;
+    }
+
+    .topic-detail {
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+        margin-inline: 1.75rem;
+        padding-block: 1.4rem 1.75rem;
+    }
+
+    .topic-readings {
+        grid-column: 1 / -1;
     }
 
     .topic-readings ul {
@@ -918,22 +941,244 @@ strong {
 }
 
 @media (min-width: 1024px) {
-    .topic-card {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    .topic-detail {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.8fr) minmax(0, 1.25fr);
         align-items: start;
     }
 
     .topic-readings {
         grid-column: auto;
-        align-self: stretch;
-        padding: 0 0 0 2rem;
-        border-top: 0;
-        border-left: 1px dashed var(--ink-muted);
     }
 
     .topic-readings ul {
         columns: 1;
     }
+
+    /* Dashed dividers between the three blocks */
+    .topic-block + .topic-block {
+        align-self: stretch;
+        padding-left: 2rem;
+        border-left: 1px dashed var(--ink-muted);
+    }
+}
+
+/* Assessment: the same collapsible cards as the syllabus, open by default.
+   The summary shows the bucket and its total; the list shows its parts. */
+.assess-summary {
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+}
+
+.assess-total,
+.assess-weight,
+.assess-week {
+    font-family: var(--mono);
+    white-space: nowrap;
+}
+
+.assess-total {
+    font-size: 1.15rem;
+    font-weight: 500;
+}
+
+.assess-list {
+    margin-inline: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-top: 1px dashed var(--ink-muted);
+}
+
+/* The right padding matches the toggle button and its gap, so each weight
+   sits directly under the bucket total */
+.assess-list li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 5.5rem 3rem;
+    gap: 1rem;
+    align-items: baseline;
+    padding: 0.7rem calc(34px + 1rem) 0.7rem 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.assess-list li + li {
+    border-top: 1px solid var(--hairline);
+}
+
+.assess-week {
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+}
+
+.assess-weight {
+    font-size: 0.85rem;
+    text-align: right;
+    color: var(--terracotta-ink);
+}
+
+.assess-total {
+    min-width: 3rem;
+    text-align: right;
+}
+
+@media (min-width: 768px) {
+    .assess-list {
+        margin-inline: 1.75rem;
+    }
+}
+
+/* Side table of contents on the home page. Hidden until the screen is wide
+   enough to give it a column of its own; site.js marks the section in view. */
+.toc {
+    display: none;
+}
+
+@media (min-width: 1280px) {
+    .with-toc {
+        display: grid;
+        grid-template-columns: 11rem minmax(0, 1fr);
+        gap: 3rem;
+        align-items: start;
+    }
+
+    .toc {
+        display: block;
+        position: sticky;
+        top: 6rem;
+        max-height: calc(100vh - 7.5rem);
+        /* Room for the current-section dot, which overhangs the rule */
+        padding-left: 8px;
+        overflow-y: auto;
+    }
+}
+
+.toc ol {
+    border-left: var(--line) solid var(--ink);
+}
+
+.toc a {
+    position: relative;
+    display: block;
+    padding: 0.4rem 0 0.4rem 1.1rem;
+    font-size: 0.92rem;
+    line-height: 1.35;
+    color: var(--ink-muted);
+    text-decoration: none;
+    transition: color 150ms var(--ease-out);
+}
+
+.toc a:hover {
+    color: var(--ink);
+}
+
+/* Current section: the same terracotta dot that starts each section rule */
+.toc a[aria-current="true"] {
+    color: var(--ink);
+    font-weight: 700;
+}
+
+.toc a[aria-current="true"]::before {
+    content: "";
+    position: absolute;
+    left: -7.25px;
+    top: 50%;
+    width: 13px;
+    height: 13px;
+    margin-top: -6.5px;
+    border-radius: 50%;
+    background: var(--terracotta);
+    border: var(--line) solid var(--ink);
+}
+
+/* Sub-headings inside a section (project requirements, themes) */
+.sub-title {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 1.3rem;
+    line-height: 1.35;
+}
+
+/* Theme cards in the project section: the same collapsible cards as the
+   syllabus, two to a row. Each card keeps its own height, so opening one
+   does not stretch its neighbour. */
+.theme-grid {
+    align-items: start;
+}
+
+.theme-card .card-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.theme-body {
+    margin-inline: 1.5rem;
+    padding-block: 1.1rem 1.5rem;
+    border-top: 1px dashed var(--ink-muted);
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+@media (min-width: 768px) {
+    .theme-body {
+        margin-inline: 1.75rem;
+    }
+}
+
+/* Tables (schedule, project requirements, assessment): a card that scrolls
+   sideways on narrow screens instead of squeezing its columns */
+.table-wrap {
+    overflow-x: auto;
+    background: var(--paper);
+    border: var(--line) solid var(--ink);
+    border-radius: var(--radius);
+    box-shadow: 4px 4px 0 var(--ink);
+}
+
+.data-table {
+    width: 100%;
+    min-width: 34rem;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    text-align: left;
+}
+
+.data-table th,
+.data-table td {
+    padding: 0.75rem 1.1rem;
+    vertical-align: top;
+}
+
+.data-table thead th {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--terracotta-ink);
+    background: var(--cream);
+    border-bottom: var(--line) solid var(--ink);
+}
+
+.data-table tbody tr + tr > *,
+.data-table tbody + tbody tr:first-child > * {
+    border-top: 1px solid var(--hairline);
+}
+
+.data-table tbody th {
+    font-weight: 700;
+}
+
+/* Week numbers and weights */
+.data-table .num {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    white-space: nowrap;
+    color: var(--terracotta-ink);
+}
+
+/* Recess and no-class weeks */
+.data-table .row-break > * {
+    background: var(--cream);
+    color: var(--ink-muted);
 }
 
 .dot {
@@ -1018,13 +1263,13 @@ strong {
     line-height: 1.3;
 }
 
-/* Units / Class / Workload in a row; prerequisites below them until there
-   is room for all four side by side */
+/* Units / Class in a row; prerequisites below them until there is room
+   for all three side by side */
 .facts {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem 1.5rem;
-    padding-block: 1.1rem;
+    padding-top: 1.1rem;
 }
 
 .facts dt {
@@ -1050,13 +1295,6 @@ strong {
     grid-column: 1 / -1;
 }
 
-.key-facts-note {
-    padding-top: 1rem;
-    border-top: 1px dashed var(--ink-muted);
-    font-size: 0.9rem;
-    color: var(--ink-muted);
-}
-
 @media (min-width: 768px) {
     .key-facts {
         padding: 1.5rem 1.75rem;
@@ -1065,7 +1303,7 @@ strong {
 
 @media (min-width: 1024px) {
     .facts {
-        grid-template-columns: minmax(0, 0.5fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2.2fr);
+        grid-template-columns: minmax(0, 0.5fr) minmax(0, 1fr) minmax(0, 2.2fr);
     }
 
     .facts-wide {
@@ -1324,7 +1562,7 @@ strong {
 
 .p-6   { padding: 1.5rem; }
 .px-6  { padding-left: 1.5rem; padding-right: 1.5rem; }
-.py-10 { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+.py-4  { padding-top: 1rem; padding-bottom: 1rem; }
 .py-14 { padding-top: 3.5rem; padding-bottom: 3.5rem; }
 .pt-10 { padding-top: 2.5rem; }
 .pb-14 { padding-bottom: 3.5rem; }
@@ -1343,7 +1581,7 @@ strong {
     .md\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
     .md\:col-span-4 { grid-column: span 4 / span 4; }
     .md\:col-span-8 { grid-column: span 8 / span 8; }
-    .md\:items-end { align-items: flex-end; }
+    .md\:items-center { align-items: center; }
     .md\:justify-between { justify-content: space-between; }
     .md\:p-8 { padding: 2rem; }
     .md\:pt-14 { padding-top: 3.5rem; }

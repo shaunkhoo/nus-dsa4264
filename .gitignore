@@ -8,3 +8,5 @@ index-template.html
 *.csv
 *.json
 scratch/
+# Course materials (assignments, reference labels, rubrics). Never published.
+_course/

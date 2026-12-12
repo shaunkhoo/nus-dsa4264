@@ -58,3 +58,37 @@
         });
     }
 })();
+
+// Home page side table of contents: mark the section currently in view.
+(function () {
+    var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+    if (!links.length) return;
+
+    var sections = links.map(function (a) {
+        return document.getElementById(a.getAttribute('href').slice(1));
+    });
+
+    function update() {
+        // The current section is the last one whose top has passed a line
+        // just below the sticky top bar.
+        var line = 140;
+        var current = 0;
+        sections.forEach(function (sec, i) {
+            if (sec && sec.getBoundingClientRect().top <= line) current = i;
+        });
+        // At the very bottom of the page, the last section wins even if it
+        // is too short to reach the line.
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+            current = sections.length - 1;
+        }
+        links.forEach(function (a, i) {
+            if (i === current) a.setAttribute('aria-current', 'true');
+            else a.removeAttribute('aria-current');
+        });
+    }
+
+    // Eight position reads per scroll event is cheap enough not to throttle.
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+})();

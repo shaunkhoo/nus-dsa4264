@@ -41,8 +41,10 @@
             </a>
             <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
             <nav id="site-nav" class="site-nav" aria-label="Site">
-                <a href="#about">About</a>
                 <a href="#syllabus">Syllabus</a>
+                <a href="#schedule">Schedule</a>
+                <a href="#project">Project</a>
+                <a href="#assessment">Assessment</a>
                 <a href="#lecturer">Lecturer</a>
                 <div class="nav-dropdown">
                     <button type="button" class="nav-dropdown-toggle" aria-expanded="false" aria-controls="past-projects-menu">
@@ -79,13 +81,28 @@
     </header>
 
     <!-- Main Content -->
-    <main class="container mx-auto px-6 py-14">
+    <main class="container mx-auto px-6 py-14 with-toc">
 
-        <!-- Key facts for the next run (details from NUSMods) -->
+        <!-- Side table of contents (wide screens only; the top bar covers the rest) -->
+        <nav class="toc" aria-label="On this page">
+            <ol>
+                <li><a href="#key-facts">Next run</a></li>
+                <li><a href="#about">Course description</a></li>
+                <li><a href="#syllabus">Syllabus</a></li>
+                <li><a href="#schedule">Schedule</a></li>
+                <li><a href="#project">Group project</a></li>
+                <li><a href="#assessment">Assessment</a></li>
+                <li><a href="#requirements">Requirements</a></li>
+                <li><a href="#lecturer">Lecturer</a></li>
+            </ol>
+        </nav>
+
+        <div class="main-col">
+
+        <!-- Key facts for the next run -->
         <section id="key-facts" class="key-facts mb-16" aria-labelledby="key-facts-title">
             <div class="key-facts-head">
                 <h2 id="key-facts-title" class="key-facts-title"><span class="notice-label">Next run</span> AY2026/27, Semester 2</h2>
-                <a href="https://nusmods.com/courses/DSA4264" class="btn btn-primary" target="_blank" rel="noopener">View on NUSMods &rarr;</a>
             </div>
             <dl class="facts">
                 <div>
@@ -96,16 +113,11 @@
                     <dt>Class</dt>
                     <dd>Wednesdays, 6&ndash;10pm</dd>
                 </div>
-                <div>
-                    <dt>Workload</dt>
-                    <dd>~10 hours a week</dd>
-                </div>
                 <div class="facts-wide">
                     <dt>Prerequisites</dt>
                     <dd>CS3244 and either DSA3101 or DSE3101, <em>or</em> DSE3101 and EC4308</dd>
                 </div>
             </dl>
-            <p class="key-facts-note">On NUSMods the course is listed as <em>DSA4264 Sense-making Case Analysis: Public Policy and Society</em>. Check there for the latest timetable and registration details.</p>
         </section>
 
         <!-- Course description -->
@@ -133,196 +145,538 @@
                 <span class="section-num">02</span>
                 <h2 class="section-title">Course syllabus</h2>
             </header>
-            <p class="prose mb-8">The course covers the end-to-end process of applying AI to real-world public policy problems, with an emphasis on learning through practical exercises and a semester-long group project. Each topic lists the learning outcome it builds towards, with a few recommended readings to help you prepare.</p>
+            <p class="prose mb-8">The course covers five topics, each building towards one learning outcome. Evaluation comes before building on purpose: you decide what success looks like, and how you will measure it, before you write any code. Select a topic to see what it covers, where you will use it, and its recommended readings. The <a href="#schedule">schedule</a> shows which week covers what.</p>
 
             <div class="topic-stack">
-                <article class="card topic-card">
-                    <div class="topic-body">
-                        <span class="topic-num">01</span>
-                        <h3 class="card-title mb-3">AI and Public Problems</h3>
-                        <div class="topic-outcome">
-                            <span class="chip chip-sm bg-terracotta" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="#1f1d22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5" fill="#f8eadb"/><path d="M15.3 15.3 20.5 20.5"/><path d="M8.6 9a2 2 0 1 1 2.7 1.9c-.5.2-.8.6-.8 1.1v.4"/><circle cx="10.5" cy="14.4" r=".5" fill="#1f1d22" stroke="none"/></svg>
-                            </span>
-                            <div>
-                                <span class="topic-outcome-label">Learning outcome</span>
-                                <p class="topic-outcome-title">Frame public problems for AI</p>
-                                <p>Translate ambiguous real-world policy questions into well-defined problems, identifying users, objectives, assumptions, constraints and appropriate measures of success.</p>
-                            </div>
+                <details class="card topic-card">
+                    <summary class="topic-summary">
+                        <span class="chip bg-terracotta" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#1f1d22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5" fill="#f8eadb"/><path d="M15.3 15.3 20.5 20.5"/><path d="M8.6 9a2 2 0 1 1 2.7 1.9c-.5.2-.8.6-.8 1.1v.4"/><circle cx="10.5" cy="14.4" r=".5" fill="#1f1d22" stroke="none"/></svg>
+                        </span>
+                        <span class="topic-summary-text">
+                            <span class="topic-num">01 <span class="topic-weeks">&middot; Weeks 1&ndash;2</span></span>
+                            <h3 class="card-title">AI and Public Problems</h3>
+                            <span class="topic-teaser">You will be able to turn an ambiguous policy question into a well-defined problem, with a clear user, objective, set of constraints, and measure of success.</span>
+                        </span>
+                        <span class="topic-toggle" aria-hidden="true">
+                            <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg>
+                        </span>
+                    </summary>
+                    <div class="topic-detail">
+                        <div class="topic-block">
+                            <h4 class="topic-block-label">What we cover</h4>
+                            <ul class="bullets">
+                                <li>What modern AI can do: large language models, multimodal models, retrieval, and agents</li>
+                                <li>Where AI falls short, and when it is the wrong intervention</li>
+                                <li>Problem formulation: from a vague policy problem to a user need, an AI task, and success criteria</li>
+                                <li>Finding data and judging whether it can answer the question</li>
+                            </ul>
                         </div>
-                        <p>Students will examine how contemporary AI can be applied to public-sector problems and where its limitations lie. The course introduces a range of modern AI capabilities, including large language models, multimodal models, retrieval and AI agents, while considering when AI is (and is not) an appropriate intervention.</p>
-                        <p>A central emphasis is <strong>problem formulation</strong>: moving from an ambiguous policy problem to a clearly defined user need, AI task, and set of success criteria.</p>
-                    </div>
-                    <div class="topic-readings">
-                        <h4 class="topic-readings-label">Readings</h4>
-                        <ul class="bullets bullets-teal">
-                            <li><a href="https://knowledge.csc.gov.sg/ethos-issue-27/solving-real-world-problems-in-the-public-service-with-ai/" target="_blank" rel="noopener">Solving Real World Problems in the Public Service with AI</a> &ndash; Chang Sau Sheong, ETHOS</li>
-                            <li><a href="https://blog.ai.gov.sg/employee-digital-hr-concierge/" target="_blank" rel="noopener">The Employee Digital HR Concierge: A Blueprint for Agentic AI in Functional Domains</a> &ndash; Barry Tng et al., GovTech</li>
-                            <li><a href="https://blog.ai.gov.sg/grounding-ai-personas-in-real-voices-building-a-red-team-for-p-communications/" target="_blank" rel="noopener">Stress-Testing Government Communications with AI Personas Grounded in Real Voices</a> &ndash; Shaun Ang, GovTech</li>
-                            <li><a href="https://arxiv.org/abs/1901.02547" target="_blank" rel="noopener">Problem Formulation and Fairness</a> &ndash; Samir Passi &amp; Solon Barocas</li>
-                        </ul>
-                    </div>
-                </article>
-
-                <article class="card topic-card">
-                    <div class="topic-body">
-                        <span class="topic-num">02</span>
-                        <h3 class="card-title mb-3">Building with Modern AI</h3>
-                        <div class="topic-outcome">
-                            <span class="chip chip-sm bg-teal" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="#1f1d22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2" fill="#f8eadb"/><path d="M3 8.5h18"/><path d="M10 12l-2.5 2.5L10 17M14 12l2.5 2.5L14 17"/></svg>
-                            </span>
-                            <div>
-                                <span class="topic-outcome-label">Learning outcome</span>
-                                <p class="topic-outcome-title">Design and build applied AI systems</p>
-                                <p>Select and combine appropriate AI techniques (including LLMs, retrieval and agentic workflows) and use AI-assisted development tools effectively to develop functional prototypes.</p>
-                            </div>
+                        <div class="topic-block">
+                            <h4 class="topic-block-label">Where you use it</h4>
+                            <dl class="topic-where">
+                                <dt>Taught</dt>
+                                <dd>Weeks 1 and 2</dd>
+                                <dt>Assessed</dt>
+                                <dd>Project pitch and data audit</dd>
+                            </dl>
                         </div>
-                        <p>Students will gain hands-on experience developing AI-enabled applications using models, APIs, retrieval, external data and tools. Rather than focusing primarily on training models from scratch, the course emphasises designing systems around increasingly capable foundation models.</p>
-                        <p>Students will also learn to use <strong>AI coding tools as technical collaborators</strong> for data analysis and software development. This includes task decomposition, specification, iterative development, debugging, testing and verification, with particular attention to understanding and validating AI-generated work.</p>
-                    </div>
-                    <div class="topic-readings">
-                        <h4 class="topic-readings-label">Readings</h4>
-                        <ul class="bullets bullets-teal">
-                            <li><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Building Effective Agents</a> &ndash; Anthropic</li>
-                            <li><a href="https://applied-llms.org/" target="_blank" rel="noopener">What We&rsquo;ve Learned From A Year of Building with LLMs</a> &ndash; Eugene Yan et al.</li>
-                            <li><a href="https://simonwillison.net/2025/Mar/11/using-llms-for-code/" target="_blank" rel="noopener">Here&rsquo;s How I Use LLMs to Help Me Write Code</a> &ndash; Simon Willison</li>
-                            <li><a href="https://huggingface.co/learn/llm-course/chapter1/1" target="_blank" rel="noopener">LLM Course</a> &ndash; Hugging Face</li>
-                        </ul>
-                    </div>
-                </article>
-
-                <article class="card topic-card">
-                    <div class="topic-body">
-                        <span class="topic-num">03</span>
-                        <h3 class="card-title mb-3">Evaluating AI</h3>
-                        <div class="topic-outcome">
-                            <span class="chip chip-sm bg-indigo" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="#1f1d22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5h17"/><rect x="5" y="12" width="3.5" height="8.5" fill="#f8eadb"/><rect x="10.25" y="8" width="3.5" height="12.5" fill="#f8eadb"/><rect x="15.5" y="4" width="3.5" height="16.5" fill="#d56945"/></svg>
-                            </span>
-                            <div>
-                                <span class="topic-outcome-label">Learning outcome</span>
-                                <p class="topic-outcome-title">Evaluate AI systems rigorously</p>
-                                <p>Design appropriate evaluation datasets, metrics and experiments; analyse failures and uncertainty; establish relevant baselines; and assess whether a system is fit for its intended purpose.</p>
-                            </div>
+                        <div class="topic-block topic-readings">
+                            <h4 class="topic-block-label">Readings</h4>
+                            <ul class="bullets bullets-teal">
+                                <li><a href="https://knowledge.csc.gov.sg/ethos-issue-27/solving-real-world-problems-in-the-public-service-with-ai/" target="_blank" rel="noopener">Solving Real World Problems in the Public Service with AI</a> &ndash; Chang Sau Sheong, ETHOS</li>
+                                <li><a href="https://blog.ai.gov.sg/employee-digital-hr-concierge/" target="_blank" rel="noopener">The Employee Digital HR Concierge: A Blueprint for Agentic AI in Functional Domains</a> &ndash; Barry Tng et al., GovTech</li>
+                                <li><a href="https://blog.ai.gov.sg/grounding-ai-personas-in-real-voices-building-a-red-team-for-p-communications/" target="_blank" rel="noopener">Stress-Testing Government Communications with AI Personas Grounded in Real Voices</a> &ndash; Shaun Ang, GovTech</li>
+                                <li><a href="https://arxiv.org/abs/1901.02547" target="_blank" rel="noopener">Problem Formulation and Fairness</a> &ndash; Samir Passi &amp; Solon Barocas</li>
+                            </ul>
                         </div>
-                        <p>A major focus of the course is determining whether AI systems actually work for their intended purpose. Students will learn to define evaluation criteria, construct evaluation datasets, select appropriate metrics and baselines, conduct human and automated evaluations, analyse failure modes and reason about uncertainty.</p>
-                        <p>Students will learn to distinguish between a compelling demonstration and credible evidence that an AI system works.</p>
                     </div>
-                    <div class="topic-readings">
-                        <h4 class="topic-readings-label">Readings</h4>
-                        <ul class="bullets bullets-teal">
-                            <li><a href="https://hamel.dev/blog/posts/evals/" target="_blank" rel="noopener">Your AI Product Needs Evals</a> &ndash; Hamel Husain</li>
-                            <li><a href="https://blog.ai.gov.sg/building-an-automated-evals-workflow-that-works-and-open-sourcing-it/" target="_blank" rel="noopener">Building an Automated Evals Workflow That Works (and Open-Sourcing It)</a> &ndash; Leanne Tan, GovTech</li>
-                            <li><a href="https://blog.ai.gov.sg/govwork-bench-a-singapore-public-service-benchmark-to-evaluate-ai-assistants-on-public-service-tasks/" target="_blank" rel="noopener">GovWork-Bench: A Singapore Public Service Benchmark to Evaluate AI Assistants on Public Service Tasks</a> &ndash; Yoong Jun Han et al., GovTech</li>
-                            <li><a href="https://www.anthropic.com/research/evaluating-ai-systems" target="_blank" rel="noopener">Challenges in Evaluating AI Systems</a> &ndash; Anthropic</li>
-                            <li><a href="https://arxiv.org/abs/2411.00640" target="_blank" rel="noopener">Adding Error Bars to Evals</a> &ndash; Evan Miller</li>
-                        </ul>
-                    </div>
-                </article>
+                </details>
 
-                <article class="card topic-card">
-                    <div class="topic-body">
-                        <span class="topic-num">04</span>
-                        <h3 class="card-title mb-3">Responsible AI</h3>
-                        <div class="topic-outcome">
-                            <span class="chip chip-sm bg-terracotta" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="#1f1d22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="8" r="3" fill="#f8eadb"/><path d="M2.5 20c0-3.2 2.2-5.5 5-5.5s5 2.3 5 5.5z" fill="#f8eadb"/><path d="M17 7l4 1.6v3.1c0 2.7-1.7 4.8-4 5.8-2.3-1-4-3.1-4-5.8V8.6z" fill="#f8eadb"/><path d="M15.4 12l1.1 1.1 2.1-2.2"/></svg>
-                            </span>
-                            <div>
-                                <span class="topic-outcome-label">Learning outcome</span>
-                                <p class="topic-outcome-title">Design for responsible use and deployment</p>
-                                <p>Consider human&ndash;AI interaction, safety, fairness, privacy, and transparency, and translate these considerations into appropriate safeguards, oversight and deployment arrangements.</p>
-                            </div>
+                <details class="card topic-card">
+                    <summary class="topic-summary">
+                        <span class="chip bg-indigo" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#1f1d22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5h17"/><rect x="5" y="12" width="3.5" height="8.5" fill="#f8eadb"/><rect x="10.25" y="8" width="3.5" height="12.5" fill="#f8eadb"/><rect x="15.5" y="4" width="3.5" height="16.5" fill="#d56945"/></svg>
+                        </span>
+                        <span class="topic-summary-text">
+                            <span class="topic-num">02 <span class="topic-weeks">&middot; Weeks 3 and 6</span></span>
+                            <h3 class="card-title">Evaluating AI</h3>
+                            <span class="topic-teaser">You will be able to design evaluation datasets, metrics, and experiments, and judge whether a system is fit for its purpose.</span>
+                        </span>
+                        <span class="topic-toggle" aria-hidden="true">
+                            <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg>
+                        </span>
+                    </summary>
+                    <div class="topic-detail">
+                        <div class="topic-block">
+                            <h4 class="topic-block-label">What we cover</h4>
+                            <ul class="bullets">
+                                <li>Defining success criteria before you build</li>
+                                <li>Building a gold set: labelling guides and agreement between labellers</li>
+                                <li>Choosing metrics and baselines</li>
+                                <li>Human and automated evaluation, including checking AI judges</li>
+                                <li>Error analysis and uncertainty</li>
+                                <li>Telling a compelling demonstration from credible evidence</li>
+                            </ul>
                         </div>
-                        <p>Students will examine AI as part of a broader sociotechnical system rather than as an isolated model. Topics include automation and augmentation, human oversight, appropriate reliance, escalation and the design of human&ndash;AI workflows.</p>
-                        <p>The course will also cover responsible AI considerations including safety, fairness, privacy, security, robustness and reliability, and how these translate into practical safeguards, assurance, monitoring and governance arrangements for public-sector deployment.</p>
-                    </div>
-                    <div class="topic-readings">
-                        <h4 class="topic-readings-label">Readings</h4>
-                        <ul class="bullets bullets-teal">
-                            <li><a href="https://playbooks.aip.gov.sg/responsibleai/" target="_blank" rel="noopener">Responsible AI Playbook</a> &ndash; GovTech Singapore</li>
-                            <li><a href="https://blog.ai.gov.sg/building-a-smart-and-safe-whole-of-government-chatbot-for-singaporeans/" target="_blank" rel="noopener">Building a Smart and Safe Whole-of-Government Chatbot for Singaporeans</a> &ndash; Jia Yi Goh, GovTech</li>
-                            <li><a href="https://blog.ai.gov.sg/guardrails-in-the-wild-closing-the-retraining-loop-for-lionguard-2/" target="_blank" rel="noopener">Guardrails in the Wild: Closing the Retraining Loop for LionGuard 2</a> &ndash; Jia Yi Goh &amp; Hugh Le, GovTech</li>
-                            <li><a href="https://www.microsoft.com/en-us/research/publication/overreliance-on-ai-literature-review/" target="_blank" rel="noopener">Overreliance on AI: Literature Review</a> &ndash; Samir Passi &amp; Mihaela Vorvoreanu, Microsoft Research</li>
-                            <li><a href="https://www.technologyreview.com/2025/06/11/1118233/amsterdam-fair-welfare-ai-discriminatory-algorithms-failure/" target="_blank" rel="noopener">Inside Amsterdam&rsquo;s High-Stakes Experiment to Create Fair Welfare AI</a> &ndash; MIT Technology Review</li>
-                        </ul>
-                    </div>
-                </article>
-
-                <article class="card topic-card">
-                    <div class="topic-body">
-                        <span class="topic-num">05</span>
-                        <h3 class="card-title mb-3">Communicating Technical Evidence</h3>
-                        <div class="topic-outcome">
-                            <span class="chip chip-sm bg-teal" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="#1f1d22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5h17v11h-9l-4.5 3.5V16H3.5z" fill="#f8eadb"/><path d="M7.5 9h9M7.5 12h5.5"/></svg>
-                            </span>
-                            <div>
-                                <span class="topic-outcome-label">Learning outcome</span>
-                                <p class="topic-outcome-title">Communicate technical evidence effectively</p>
-                                <p>Explain technical approaches, results, limitations and uncertainties accurately to technical, policy and senior decision-making audiences.</p>
-                            </div>
+                        <div class="topic-block">
+                            <h4 class="topic-block-label">Where you use it</h4>
+                            <dl class="topic-where">
+                                <dt>Taught</dt>
+                                <dd>Weeks 3 and 6</dd>
+                                <dt>Assessed</dt>
+                                <dd>Individual Assignment 1, the midpoint evidence note, and the cross-team audit</dd>
+                            </dl>
                         </div>
-                        <p>Students will learn to communicate AI systems and their evidence to different audiences, from engineers and technical teams to policy officers and senior decision-makers. Particular attention will be given to communicating uncertainty, limitations, trade-offs and evaluation results without either overstating or obscuring what the evidence shows.</p>
+                        <div class="topic-block topic-readings">
+                            <h4 class="topic-block-label">Readings</h4>
+                            <ul class="bullets bullets-teal">
+                                <li><a href="https://hamel.dev/blog/posts/evals/" target="_blank" rel="noopener">Your AI Product Needs Evals</a> &ndash; Hamel Husain</li>
+                                <li><a href="https://blog.ai.gov.sg/building-an-automated-evals-workflow-that-works-and-open-sourcing-it/" target="_blank" rel="noopener">Building an Automated Evals Workflow That Works (and Open-Sourcing It)</a> &ndash; Leanne Tan, GovTech</li>
+                                <li><a href="https://blog.ai.gov.sg/govwork-bench-a-singapore-public-service-benchmark-to-evaluate-ai-assistants-on-public-service-tasks/" target="_blank" rel="noopener">GovWork-Bench: A Singapore Public Service Benchmark to Evaluate AI Assistants on Public Service Tasks</a> &ndash; Yoong Jun Han et al., GovTech</li>
+                                <li><a href="https://www.anthropic.com/research/evaluating-ai-systems" target="_blank" rel="noopener">Challenges in Evaluating AI Systems</a> &ndash; Anthropic</li>
+                                <li><a href="https://arxiv.org/abs/2411.00640" target="_blank" rel="noopener">Adding Error Bars to Evals</a> &ndash; Evan Miller</li>
+                            </ul>
+                        </div>
                     </div>
-                    <div class="topic-readings">
-                        <h4 class="topic-readings-label">Readings</h4>
-                        <ul class="bullets bullets-teal">
-                            <li><a href="https://www.nature.com/articles/d41586-020-03189-1" target="_blank" rel="noopener">Five Rules for Evidence Communication</a> &ndash; Michael Blastland et al., Nature</li>
-                            <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6549952/" target="_blank" rel="noopener">Communicating Uncertainty About Facts, Numbers and Science</a> &ndash; Anne Marthe van der Bles et al., Royal Society Open Science</li>
-                            <li><a href="https://arxiv.org/abs/1810.03993" target="_blank" rel="noopener">Model Cards for Model Reporting</a> &ndash; Margaret Mitchell et al.</li>
-                            <li><a href="https://analysisfunction.civilservice.gov.uk/policy-store/communicating-quality-uncertainty-and-change/" target="_blank" rel="noopener">Communicating Quality, Uncertainty and Change</a> &ndash; UK Government Analysis Function</li>
-                        </ul>
-                    </div>
-                </article>
+                </details>
 
-                <article class="card card-project p-6 md:p-8">
-                    <h3 class="card-title mb-3">Applied Project</h3>
-                    <p>Throughout the course, students will work in teams on an open-ended public policy problem. Projects may draw on public datasets, government information, APIs, documents, synthetic data, experiments or user research, rather than requiring a pre-existing prepared dataset.</p>
-                    <p>Teams will progressively move through five stages, applying concepts from the course as their project develops: problem formulation, system design, prototype, evaluation and responsible deployment.</p>
-                    <p>The emphasis is not on building the most technically sophisticated system, but on making appropriate technical choices and producing convincing evidence about whether an AI intervention works for its intended purpose.</p>
-                </article>
+                <details class="card topic-card">
+                    <summary class="topic-summary">
+                        <span class="chip bg-teal" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#1f1d22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2" fill="#f8eadb"/><path d="M3 8.5h18"/><path d="M10 12l-2.5 2.5L10 17M14 12l2.5 2.5L14 17"/></svg>
+                        </span>
+                        <span class="topic-summary-text">
+                            <span class="topic-num">03 <span class="topic-weeks">&middot; Weeks 4&ndash;5</span></span>
+                            <h3 class="card-title">Building with Modern AI</h3>
+                            <span class="topic-teaser">You will be able to choose and combine AI techniques, and use AI coding tools well, to build a working prototype.</span>
+                        </span>
+                        <span class="topic-toggle" aria-hidden="true">
+                            <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg>
+                        </span>
+                    </summary>
+                    <div class="topic-detail">
+                        <div class="topic-block">
+                            <h4 class="topic-block-label">What we cover</h4>
+                            <ul class="bullets">
+                                <li>Designing systems around foundation models, instead of training models from scratch</li>
+                                <li>Working with models, APIs, retrieval, external data, and tools</li>
+                                <li>Pipelines, extraction, and agentic workflows</li>
+                                <li>AI coding tools as collaborators: specifying, breaking down, and iterating on tasks</li>
+                                <li>Testing and verifying AI-generated work</li>
+                            </ul>
+                        </div>
+                        <div class="topic-block">
+                            <h4 class="topic-block-label">Where you use it</h4>
+                            <dl class="topic-where">
+                                <dt>Taught</dt>
+                                <dd>Weeks 4 and 5</dd>
+                                <dt>Assessed</dt>
+                                <dd>Midpoint evidence note and final report</dd>
+                            </dl>
+                        </div>
+                        <div class="topic-block topic-readings">
+                            <h4 class="topic-block-label">Readings</h4>
+                            <ul class="bullets bullets-teal">
+                                <li><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Building Effective Agents</a> &ndash; Anthropic</li>
+                                <li><a href="https://applied-llms.org/" target="_blank" rel="noopener">What We&rsquo;ve Learned From A Year of Building with LLMs</a> &ndash; Eugene Yan et al.</li>
+                                <li><a href="https://simonwillison.net/2025/Mar/11/using-llms-for-code/" target="_blank" rel="noopener">Here&rsquo;s How I Use LLMs to Help Me Write Code</a> &ndash; Simon Willison</li>
+                                <li><a href="https://huggingface.co/learn/llm-course/chapter1/1" target="_blank" rel="noopener">LLM Course</a> &ndash; Hugging Face</li>
+                            </ul>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="card topic-card">
+                    <summary class="topic-summary">
+                        <span class="chip bg-terracotta" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#1f1d22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="8" r="3" fill="#f8eadb"/><path d="M2.5 20c0-3.2 2.2-5.5 5-5.5s5 2.3 5 5.5z" fill="#f8eadb"/><path d="M17 7l4 1.6v3.1c0 2.7-1.7 4.8-4 5.8-2.3-1-4-3.1-4-5.8V8.6z" fill="#f8eadb"/><path d="M15.4 12l1.1 1.1 2.1-2.2"/></svg>
+                        </span>
+                        <span class="topic-summary-text">
+                            <span class="topic-num">04 <span class="topic-weeks">&middot; Weeks 7&ndash;8</span></span>
+                            <h3 class="card-title">Responsible AI</h3>
+                            <span class="topic-teaser">You will be able to identify who could be harmed when an AI system is wrong, test for those failures, and design safeguards and human oversight suited to public-sector use.</span>
+                        </span>
+                        <span class="topic-toggle" aria-hidden="true">
+                            <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg>
+                        </span>
+                    </summary>
+                    <div class="topic-detail">
+                        <div class="topic-block">
+                            <h4 class="topic-block-label">What we cover</h4>
+                            <ul class="bullets">
+                                <li>AI as part of a wider system of people and processes, not an isolated model</li>
+                                <li>Automation and augmentation, human oversight, appropriate reliance, and escalation</li>
+                                <li>Safety, fairness, privacy, security, and robustness</li>
+                                <li>Errors that fall unevenly on different groups</li>
+                                <li>Safeguards, monitoring, and governance for public-sector deployment</li>
+                            </ul>
+                        </div>
+                        <div class="topic-block">
+                            <h4 class="topic-block-label">Where you use it</h4>
+                            <dl class="topic-where">
+                                <dt>Taught</dt>
+                                <dd>Weeks 7 and 8</dd>
+                                <dt>Assessed</dt>
+                                <dd>Final report, which includes your own testing of how the system fails</dd>
+                            </dl>
+                        </div>
+                        <div class="topic-block topic-readings">
+                            <h4 class="topic-block-label">Readings</h4>
+                            <ul class="bullets bullets-teal">
+                                <li><a href="https://playbooks.aip.gov.sg/responsibleai/" target="_blank" rel="noopener">Responsible AI Playbook</a> &ndash; GovTech Singapore</li>
+                                <li><a href="https://blog.ai.gov.sg/building-a-smart-and-safe-whole-of-government-chatbot-for-singaporeans/" target="_blank" rel="noopener">Building a Smart and Safe Whole-of-Government Chatbot for Singaporeans</a> &ndash; Jia Yi Goh, GovTech</li>
+                                <li><a href="https://blog.ai.gov.sg/guardrails-in-the-wild-closing-the-retraining-loop-for-lionguard-2/" target="_blank" rel="noopener">Guardrails in the Wild: Closing the Retraining Loop for LionGuard 2</a> &ndash; Jia Yi Goh &amp; Hugh Le, GovTech</li>
+                                <li><a href="https://www.microsoft.com/en-us/research/publication/overreliance-on-ai-literature-review/" target="_blank" rel="noopener">Overreliance on AI: Literature Review</a> &ndash; Samir Passi &amp; Mihaela Vorvoreanu, Microsoft Research</li>
+                                <li><a href="https://www.technologyreview.com/2025/06/11/1118233/amsterdam-fair-welfare-ai-discriminatory-algorithms-failure/" target="_blank" rel="noopener">Inside Amsterdam&rsquo;s High-Stakes Experiment to Create Fair Welfare AI</a> &ndash; MIT Technology Review</li>
+                            </ul>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="card topic-card">
+                    <summary class="topic-summary">
+                        <span class="chip bg-teal" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#1f1d22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5h17v11h-9l-4.5 3.5V16H3.5z" fill="#f8eadb"/><path d="M7.5 9h9M7.5 12h5.5"/></svg>
+                        </span>
+                        <span class="topic-summary-text">
+                            <span class="topic-num">05 <span class="topic-weeks">&middot; Week 10</span></span>
+                            <h3 class="card-title">Communicating Technical Evidence</h3>
+                            <span class="topic-teaser">You will be able to explain methods, results, limitations, and uncertainty accurately to technical, policy, and senior audiences.</span>
+                        </span>
+                        <span class="topic-toggle" aria-hidden="true">
+                            <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg>
+                        </span>
+                    </summary>
+                    <div class="topic-detail">
+                        <div class="topic-block">
+                            <h4 class="topic-block-label">What we cover</h4>
+                            <ul class="bullets">
+                                <li>Writing for different readers: engineers, policy officers, and senior decision-makers</li>
+                                <li>Communicating uncertainty, limitations, and trade-offs</li>
+                                <li>Reporting evaluation results without overstating or obscuring them</li>
+                                <li>One-page summaries and posters</li>
+                            </ul>
+                        </div>
+                        <div class="topic-block">
+                            <h4 class="topic-block-label">Where you use it</h4>
+                            <dl class="topic-where">
+                                <dt>Taught</dt>
+                                <dd>Week 10</dd>
+                                <dt>Assessed</dt>
+                                <dd>Final report, poster, and poster presentation</dd>
+                            </dl>
+                        </div>
+                        <div class="topic-block topic-readings">
+                            <h4 class="topic-block-label">Readings</h4>
+                            <ul class="bullets bullets-teal">
+                                <li><a href="https://www.nature.com/articles/d41586-020-03189-1" target="_blank" rel="noopener">Five Rules for Evidence Communication</a> &ndash; Michael Blastland et al., Nature</li>
+                                <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6549952/" target="_blank" rel="noopener">Communicating Uncertainty About Facts, Numbers and Science</a> &ndash; Anne Marthe van der Bles et al., Royal Society Open Science</li>
+                                <li><a href="https://arxiv.org/abs/1810.03993" target="_blank" rel="noopener">Model Cards for Model Reporting</a> &ndash; Margaret Mitchell et al.</li>
+                                <li><a href="https://analysisfunction.civilservice.gov.uk/policy-store/communicating-quality-uncertainty-and-change/" target="_blank" rel="noopener">Communicating Quality, Uncertainty and Change</a> &ndash; UK Government Analysis Function</li>
+                            </ul>
+                        </div>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <!-- Weekly schedule -->
+        <section id="schedule" class="section">
+            <header class="section-head">
+                <span class="section-num">03</span>
+                <h2 class="section-title">Schedule</h2>
+            </header>
+            <p class="prose mb-8">Classes generally run for 1.5 hours, except for the poster session which will be 2.5 hours long.</p>
+
+            <div class="table-wrap" role="region" aria-label="Weekly schedule" tabindex="0">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Week</th>
+                            <th scope="col">Class</th>
+                            <th scope="col">Due</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="num">1</td>
+                            <td><strong>AI and Public Problems I:</strong> a worked example from start to finish</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td class="num">2</td>
+                            <td><strong>AI and Public Problems II:</strong> formulating a problem and sourcing data</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td class="num">3</td>
+                            <td><strong>Evaluating AI I:</strong> success criteria, gold sets, labelling, and baselines</td>
+                            <td><strong>Individual Assignment 1</strong></td>
+                        </tr>
+                        <tr>
+                            <td class="num">4</td>
+                            <td><strong>Building with Modern AI I:</strong> pipelines, extraction, and retrieval</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td class="num">5</td>
+                            <td><strong>Building with Modern AI II:</strong> agents, coding assistants, and checking AI-written work</td>
+                            <td><strong>Project pitch and data audit</strong></td>
+                        </tr>
+                        <tr>
+                            <td class="num">6</td>
+                            <td>Feedback on pitches; <strong>Evaluating AI II:</strong> validating AI judges, error analysis, and uncertainty</td>
+                            <td></td>
+                        </tr>
+                        <tr class="row-break">
+                            <td class="num">&ndash;</td>
+                            <td colspan="2">Recess week</td>
+                        </tr>
+                        <tr>
+                            <td class="num">7</td>
+                            <td><strong>Responsible AI I:</strong> who is harmed when a system is wrong, subgroup errors, and human oversight</td>
+                            <td><strong>Midpoint evidence note</strong></td>
+                        </tr>
+                        <tr>
+                            <td class="num">8</td>
+                            <td>Feedback on evidence notes; <strong>Responsible AI II:</strong> safeguards and public-sector constraints</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td class="num">9</td>
+                            <td>Cross-team audit, done in class</td>
+                            <td><strong>Individual Assignment 2</strong></td>
+                        </tr>
+                        <tr>
+                            <td class="num">10</td>
+                            <td><strong>Communicating Technical Evidence:</strong> policy and senior audiences, summaries, and posters</td>
+                            <td></td>
+                        </tr>
+                        <tr class="row-break">
+                            <td class="num">11&ndash;12</td>
+                            <td>No class: project work</td>
+                            <td><strong>Final report</strong></td>
+                        </tr>
+                        <tr>
+                            <td class="num">13</td>
+                            <td>Poster session with guests from the public sector</td>
+                            <td><strong>Poster</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Group project -->
+        <section id="project" class="section">
+            <header class="section-head">
+                <span class="section-num">04</span>
+                <h2 class="section-title">Group project</h2>
+            </header>
+            <div class="prose mb-8">
+                <p>The project runs through the whole semester. In teams of four or five, you choose one of four policy themes, find a specific problem within it, and source the data yourselves. Choosing the problem and finding the data are part of the work, and part of what is assessed.</p>
+                <p>You can take either of two tracks. On the <strong>analytics track</strong>, you use AI to answer a policy question, for example by turning thousands of documents into measurements. On the <strong>product track</strong>, you build an AI tool that helps someone do a task. The emphasis in both is the same: not the most sophisticated system, but convincing evidence about whether it works for its intended purpose.</p>
+                <p>More details on the project will be provided in week 1.</p>
+            </div>
+
+            <h3 class="sub-title mb-4">Themes</h3>
+            <div class="grid sm:grid-cols-2 gap-6 theme-grid">
+                <details class="card topic-card theme-card">
+                    <summary class="topic-summary">
+                        <span class="chip bg-teal" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#1f1d22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.6C10 5.3 7.5 4.8 4 4.8v13c3.5 0 6 .5 8 1.8 2-1.3 4.5-1.8 8-1.8v-13c-3.5 0-6 .5-8 1.8z" fill="#f8eadb"/><path d="M12 6.6v13"/><path d="M6.8 9.2c1 .1 1.9.3 2.7.6M6.8 12.4c1 .1 1.9.3 2.7.6"/></svg>
+                        </span>
+                        <span class="topic-summary-text">
+                            <span class="topic-num">Theme 1</span>
+                            <h4 class="card-title">Education</h4>
+                        </span>
+                        <span class="topic-toggle" aria-hidden="true">
+                            <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg>
+                        </span>
+                    </summary>
+                    <p class="theme-body">Singapore&rsquo;s students rank among the best in the world in international tests, but there is ongoing debate about how much weight exams should carry, how students are grouped, and whether the curriculum is keeping up with a changing world. Generative AI sharpens that debate, because it changes what students can produce on their own and makes their work harder for teachers to assess. Students, parents, teachers, school leaders, and policy officers all make decisions about teaching and learning, often with little evidence to go on. Much of the relevant material is text, such as curricula, course descriptions, school information, and student work. Look for a decision that someone finds hard to make well, and ask what evidence or tool would help them.</p>
+                </details>
+                <details class="card topic-card theme-card">
+                    <summary class="topic-summary">
+                        <span class="chip bg-terracotta" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#1f1d22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="7.5" r="3.5" fill="#f8eadb"/><path d="M7.5 6.2v2.6"/><path d="M3.5 20.5h17"/><path d="M4.5 17l4.5-3.5 3.5 2.5L19 9.5"/><path d="M15.2 9.5H19v3.8"/></svg>
+                        </span>
+                        <span class="topic-summary-text">
+                            <span class="topic-num">Theme 2</span>
+                            <h4 class="card-title">Economy</h4>
+                        </span>
+                        <span class="topic-toggle" aria-hidden="true">
+                            <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg>
+                        </span>
+                    </summary>
+                    <p class="theme-body">Singapore is a small, open economy, so changes in the rest of the world reach its workers, firms, and prices quickly. Current concerns include the cost of living, the effect of AI on jobs, an ageing workforce, and whether small firms can keep up with larger ones. Official statistics track all of these, but they are aggregated and published with a delay. More detail sits in material that is harder to count, such as job advertisements, company reports, price listings, scheme rules, and news coverage. Look for a question the published numbers can&rsquo;t answer, or a task that a worker, firm, or officer finds difficult today.</p>
+                </details>
+                <details class="card topic-card theme-card">
+                    <summary class="topic-summary">
+                        <span class="chip bg-indigo" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#1f1d22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" stroke="#f8eadb"/><rect x="5" y="10.5" width="14" height="10" rx="2" fill="#f8eadb"/><circle cx="12" cy="14.8" r="1.3" fill="#1f1d22" stroke="none"/><path d="M12 15.5v2"/></svg>
+                        </span>
+                        <span class="topic-summary-text">
+                            <span class="topic-num">Theme 3</span>
+                            <h4 class="card-title">Online safety</h4>
+                        </span>
+                        <span class="topic-toggle" aria-hidden="true">
+                            <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg>
+                        </span>
+                    </summary>
+                    <p class="theme-body">Scams are the most commonly reported type of crime in Singapore, and they sit alongside other online harms such as harassment, doxxing, and intimate image abuse. The government, platforms, and banks have responded with new laws, tools, and public education, but the people behind these harms adapt quickly. Every response involves a trade-off, since acting too little leaves people exposed and acting too much blocks legitimate speech and activity. Detection is harder here than elsewhere, because much of the content mixes English with other languages and local slang. Look for a group at risk, or someone whose job is to protect them, and ask what they can&rsquo;t currently see or do.</p>
+                </details>
+                <details class="card topic-card theme-card">
+                    <summary class="topic-summary">
+                        <span class="chip bg-teal" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#1f1d22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9.5 12 4l8.5 5.5z" fill="#f8eadb"/><rect x="4.5" y="17" width="15" height="3.5" fill="#f8eadb"/><path d="M6.5 9.5V17M10.2 9.5V17M13.8 9.5V17M17.5 9.5V17"/></svg>
+                        </span>
+                        <span class="topic-summary-text">
+                            <span class="topic-num">Theme 4</span>
+                            <h4 class="card-title">Public services</h4>
+                        </span>
+                        <span class="topic-toggle" aria-hidden="true">
+                            <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg>
+                        </span>
+                    </summary>
+                    <p class="theme-body">Residents and businesses depend on government for support, permits, and information, and almost all of these transactions are now digital. The services are run by many agencies, each with its own rules, forms, and wording, for users who differ widely in age, language, and comfort with technology. Behind each service are officers who answer enquiries, assess cases, and make decisions under time pressure. Mistakes are costly, because people usually have no alternative provider and expect to be treated fairly. Look for a point where a resident, a business, or an officer struggles, and ask whether better evidence or a better tool would change that.</p>
+                </details>
+            </div>
+        </section>
+
+        <!-- Assessment -->
+        <section id="assessment" class="section">
+            <header class="section-head">
+                <span class="section-num">05</span>
+                <h2 class="section-title">Assessment</h2>
+            </header>
+            <p class="prose mb-8">There is no final examination. Just over half of the grade comes from the group project, and the rest from individual work and class participation.</p>
+
+            <div class="topic-stack">
+                <details class="card topic-card" open>
+                    <summary class="topic-summary assess-summary">
+                        <span class="chip bg-terracotta" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#1f1d22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="10" r="2" fill="#f8eadb"/><circle cx="18.5" cy="10" r="2" fill="#f8eadb"/><path d="M2.5 18.5c0-2 1.2-3.5 3-3.8M21.5 18.5c0-2-1.2-3.5-3-3.8"/><circle cx="12" cy="8" r="3" fill="#f8eadb"/><path d="M6.5 20c0-3.3 2.4-5.5 5.5-5.5s5.5 2.2 5.5 5.5z" fill="#f8eadb"/></svg>
+                        </span>
+                        <h3 class="card-title">Group project</h3>
+                        <span class="assess-total">55%</span>
+                        <span class="topic-toggle" aria-hidden="true">
+                            <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg>
+                        </span>
+                    </summary>
+                    <ul class="assess-list">
+                        <li>
+                            <span>Pitch and data audit</span>
+                            <span class="assess-week">Week 5</span>
+                            <span class="assess-weight">10%</span>
+                        </li>
+                        <li>
+                            <span>Midpoint evidence note</span>
+                            <span class="assess-week">Week 7</span>
+                            <span class="assess-weight">10%</span>
+                        </li>
+                        <li>
+                            <span>Final report and poster</span>
+                            <span class="assess-week">Week 13</span>
+                            <span class="assess-weight">20%</span>
+                        </li>
+                        <li>
+                            <span>Poster presentation and questions</span>
+                            <span class="assess-week">Week 13</span>
+                            <span class="assess-weight">10%</span>
+                        </li>
+                        <li>
+                            <span>Peer evaluation by your teammates</span>
+                            <span class="assess-week">Week 13</span>
+                            <span class="assess-weight">5%</span>
+                        </li>
+                    </ul>
+                </details>
+                <details class="card topic-card" open>
+                    <summary class="topic-summary assess-summary">
+                        <span class="chip bg-teal" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#1f1d22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h8l4 4v13H6z" fill="#f8eadb"/><path d="M14 3.5v4h4"/><path d="M9 12h6M9 15.5h4"/></svg>
+                        </span>
+                        <h3 class="card-title">Individual work</h3>
+                        <span class="assess-total">35%</span>
+                        <span class="topic-toggle" aria-hidden="true">
+                            <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg>
+                        </span>
+                    </summary>
+                    <ul class="assess-list">
+                        <li>
+                            <span>Individual Assignment 1: Evaluating an AI classifier</span>
+                            <span class="assess-week">Week 3</span>
+                            <span class="assess-weight">15%</span>
+                        </li>
+                        <li>
+                            <span>Individual Assignment 2: Cross-team audit</span>
+                            <span class="assess-week">Week 9</span>
+                            <span class="assess-weight">20%</span>
+                        </li>
+                    </ul>
+                </details>
+                <details class="card topic-card" open>
+                    <summary class="topic-summary assess-summary">
+                        <span class="chip bg-indigo" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#1f1d22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 9.5h3.5v7.5h-2v2.5l-3-2.5H11" stroke="#f8eadb"/><path d="M3.5 4.5h11v8h-6l-3 2.5v-2.5h-2z" fill="#f8eadb"/><path d="M6.5 7.5h5M6.5 10h3"/></svg>
+                        </span>
+                        <h3 class="card-title">Participation</h3>
+                        <span class="assess-total">10%</span>
+                        <span class="topic-toggle" aria-hidden="true">
+                            <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg>
+                        </span>
+                    </summary>
+                    <ul class="assess-list">
+                        <li>
+                            <span>Meaningful contributions in class, such as asking or answering a question, counted across the semester</span>
+                            <span class="assess-week">Every class</span>
+                            <span class="assess-weight">10%</span>
+                        </li>
+                    </ul>
+                </details>
             </div>
         </section>
 
         <!-- Course requirements -->
         <section id="requirements" class="section">
             <header class="section-head">
-                <span class="section-num">03</span>
+                <span class="section-num">06</span>
                 <h2 class="section-title">Course requirements</h2>
             </header>
             <p class="mb-4">To do well in this course, students should:</p>
             <ul class="bullets">
-                <li>Be proficient in Python, including writing functions and modules, working with pandas, and calling web APIs.</li>
-                <li>Understand how LLMs work at a basic level: tokens and embeddings, training (including RLHF), reasoning models, and why models hallucinate or show bias.</li>
-                <li>Have used an LLM API or a Hugging Face model in a small project.</li>
-                <li>Have solid foundations in ML and statistics: supervised learning, train/test splits, classification metrics, baselines, sampling, confidence intervals and hypothesis tests.</li>
-                <li>Be comfortable with Git and GitHub (including branches and pull requests), the command line, virtual environments, and keeping API keys safe.</li>
+                <li>Be proficient in Python, including writing functions and working with pandas.</li>
+                <li>Have solid foundations in ML and statistics: supervised learning, train/test splits, classification metrics, baselines, sampling, and confidence intervals.</li>
+                <li>Understand at a basic level what large language models are, and why they can hallucinate or show bias.</li>
+                <li>Be comfortable with the basics of Git and GitHub, the command line, and virtual environments.</li>
             </ul>
             <p class="mt-8 mb-4">Helpful, but covered in the course:</p>
             <ul class="bullets bullets-teal">
-                <li>Experience with AI coding assistants or agent frameworks.</li>
+                <li>Having called an LLM from code.</li>
+                <li>Experience with AI coding assistants.</li>
                 <li>Familiarity with the Singapore public sector and current policy issues.</li>
-                <li>Familiarity with Docker and basic deployment.</li>
             </ul>
         </section>
 
         <!-- About the lecturer -->
         <section id="lecturer" class="section">
             <header class="section-head">
-                <span class="section-num">04</span>
+                <span class="section-num">07</span>
                 <h2 class="section-title">About the lecturer</h2>
             </header>
             <div class="flex flex-col md:flex-row items-start gap-10">
                 <img src="assets/shaunkhoo.webp" width="460" height="567" loading="lazy" decoding="async" alt="Shaun Khoo" class="arch-photo">
                 <div class="prose lecturer-bio">
-                    <p>I am a Staff Data Scientist at <a href="https://www.tech.gov.sg" target="_blank">GovTech Singapore</a>, where I lead the Responsible AI team&rsquo;s work on AI safety and evaluation for the public sector. Our open-source work includes <a href="https://huggingface.co/collections/govtech/lionguard-2" target="_blank">LionGuard</a>, <a href="https://govtech-responsibleai.github.io/metis/" target="_blank">METIS</a>, the <a href="https://govtech-responsibleai.github.io/agentic-risk-capability-framework/" target="_blank">Agentic Risk &amp; Capability Framework</a> and <a href="https://huggingface.co/collections/govtech/minorbench-67d3dda9536175c33a95f07c" target="_blank">MinorBench</a>, and we maintain the <a href="https://playbooks.aip.gov.sg/responsibleai/" target="_blank">Responsible AI Playbook</a>. I am also the product lead for <a href="https://assurance.ai.tech.gov.sg" target="_blank">AssuranceAI</a>, which brings safety testing and guardrails to public-sector AI applications.</p>
-                    <p>My research has been published at EMNLP, AACL and COLING. In 2026, I was also Assistant Head of GovTech&rsquo;s AI Practice. In 2025, on a dual appointment in the National AI Group at the Ministry of Digital Development and Information, I drafted the government&rsquo;s internal policy on AI governance for public agencies. Before that, I led the data science team at the <a href="https://www.mom.gov.sg" target="_blank">Ministry of Manpower</a>&rsquo;s Co-Lab and was Lead Data Scientist at <a href="https://www.lovelytics.com/" target="_blank">Lovelytics</a> in Washington, D.C.</p>
-                    <p>I have taught this course at NUS since 2024. I hold an MA in Quantitative Methods in the Social Sciences from Columbia University and a BA in Philosophy, Politics and Economics from the University of Oxford. See <a href="https://shaunkhoo.github.io" target="_blank">my personal website</a> for more.</p>
+                    <p>I am a Staff Data Scientist at <a href="https://www.tech.gov.sg" target="_blank">GovTech Singapore</a>, where I lead applied AI safety and evaluation for the public sector across research, products, and policy.</p>
+                    <p>As the technical lead for the AI Practice&rsquo;s Responsible AI team, I set the team&rsquo;s research roadmap across AI safety, robustness, fairness, and evaluation and guide the team in executing the work. We have red-teamed high-signature AI systems used across the Singapore government and open-sourced guardrails, tools, benchmarks, and frameworks to advance AI safety in Singapore (such as <a href="https://huggingface.co/collections/govtech/lionguard-2" target="_blank">LionGuard</a>, <a href="https://govtech-responsibleai.github.io/metis/" target="_blank">METIS</a>, the <a href="https://govtech-responsibleai.github.io/agentic-risk-capability-framework/" target="_blank">Agentic Risk &amp; Capability Framework</a>, and <a href="https://huggingface.co/collections/govtech/minorbench-67d3dda9536175c33a95f07c" target="_blank">MinorBench</a>). Our research has been published at top AI conferences, such as EMNLP, AAAI, COLING, and AACL.</p>
+                    <p>As the product lead for <a href="https://assurance.ai.tech.gov.sg" target="_blank">AssuranceAI</a>, I build platform products for evaluations and guardrails for public-sector AI applications. Litmus enables public officers to run robust evals for their AI systems, while Sentinel provides managed guardrails for runtime protection. We currently serve over 13 agencies across the public sector, with 1.1 million guardrail checks per month.</p>
+                    <p>Some of my previous roles include the Assistant Head of the AI Practice (2026), Senior Manager at the National AI Group (Ministry of Digital Development and Information) working on public sector AI governance (2025), <a href="https://www.mom.gov.sg" target="_blank">Ministry of Manpower</a> data science team lead (2021&ndash;2023), and Lead Data Scientist at <a href="https://www.lovelytics.com/" target="_blank">Lovelytics</a> (2019&ndash;2020). I hold an MA in Quantitative Methods in the Social Sciences from Columbia University and a BA in Philosophy, Politics and Economics from the University of Oxford. See <a href="https://shaunkhoo.github.io" target="_blank">my personal website</a> for more.</p>
                 </div>
             </div>
         </section>
+        </div>
     </main>
 
     <!-- Skyline sitting on the footer -->
@@ -330,7 +684,7 @@
 
     <!-- Footer -->
     <footer class="site-footer">
-        <div class="container mx-auto px-6 py-10 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+        <div class="container mx-auto px-6 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
             <div>
                 <p class="footer-title">Applied AI in Public Policy</p>
                 <p class="footer-meta">DSA4264 &middot; National University of Singapore</p>
